@@ -292,11 +292,17 @@
         if (cached && /^https:\/\/api\.github\.com\/repos\/DogFlowAutogen\/dogflow-releases\/releases\/assets\//.test(cached.externalUrl || '')) {
           const { data: ssn } = await sb.auth.getSession(); const token = ssn && ssn.session && ssn.session.access_token;
           if (!token) return { ok: false, errors: ['เซสชันหมดอายุ — ออกจากระบบแล้วเข้าสู่ระบบใหม่'] };
-          const res = await fetch(CFG.supabaseUrl + '/functions/v1/release-download', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, apikey: CFG.supabaseAnonKey }, body: JSON.stringify({ releaseId: id }) });
+          const res = await fetch(CFG.supabaseUrl + '/functions/v1/release-download', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, apikey: CFG.supabaseAnonKey }, body: JSON.stringify({ releaseId: id, direct: true }) });
           if (!res.ok) {
             let msg = 'ดาวน์โหลดไม่สำเร็จ (สถานะ ' + res.status + ')';
             try { const j = await res.json(); if (j && j.error) msg = j.error; } catch (_e) { /* คำตอบไม่ใช่ JSON ก็ใช้ข้อความเดิม */ }
             return { ok: false, errors: [msg] };
+          }
+          // [2026-11-30] เซิร์ฟเวอร์ตอบลิงก์ตรง (JSON) = ให้เบราว์เซอร์โหลดเอง · ตอบเป็นไฟล์ = รับแบบเดิมด้านล่าง
+          if (/application\/json/i.test(res.headers.get('content-type') || '')) {
+            const j = await res.json();
+            if (j && j.ok && j.url) return { ok: true, url: j.url, fileName: cached.fileName, sha256: cached.sha256 };
+            return { ok: false, errors: [(j && j.error) || 'ดาวน์โหลดไม่สำเร็จ'] };
           }
           const blob = await readWithProgress(res, cached.sizeBytes);
           return { ok: true, blob, fileName: cached.fileName, sha256: cached.sha256 };
