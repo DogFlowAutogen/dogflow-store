@@ -44,6 +44,7 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
     <div class="box" id="trialMeta" hidden></div>   <!-- [2026-11-18] ทดลองใช้ฟรี DogMeta (แยกสิทธิ์จาก DogFlow) -->
     <div class="box"><h3>🔑 License key ของฉัน</h3><p style="color:var(--mut);font-size:14px;margin-top:0">คีย์จะปรากฏที่นี่อัตโนมัติเมื่อแอดมินยืนยันการชำระเงินแล้ว — นำไปใส่ในโปรแกรมเพื่อเปิดใช้งาน</p><div id="keys"></div></div>
     <div class="box" id="downloads"><h3>💿 ดาวน์โหลดโปรแกรม</h3><div id="dlist"></div><div id="dlguide"></div></div>
+    <div class="box" id="helper" hidden></div>   <!-- [2026-11-30] การ์ดแอป Dogflowhelper (helper-card.js) -->
     <div class="box" id="grp" hidden><h3>💬 เข้ากลุ่ม LINE ลูกค้า DogFlow</h3><p style="color:var(--mut);font-size:14px;margin:0 0 10px">สแกน QR Code ด้วยแอป LINE เพื่อเข้ากลุ่ม — สิทธิ์เฉพาะลูกค้าที่ชำระเงินและได้รับ License key แล้ว กรุณาอย่าแชร์ต่อ</p><img id="grpQr" alt="QR Code เข้ากลุ่ม LINE DogFlow" style="width:min(240px,100%);border-radius:12px;background:#fff;display:block"><div class="grpcontact" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e5e0d8);font-size:14px;line-height:1.7;overflow-wrap:anywhere"><h3 style="margin:0 0 6px">💬 สอบถามเพิ่มเติม</h3><div style="margin-top:4px"><b>เฟซบุ๊ก</b> : <a href="https://www.facebook.com/DogFlowAuto" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/DogFlowAuto</a></div><div style="margin-top:4px"><b>เพจเฟซบุ๊ก</b> : <a href="https://www.facebook.com/dogflowautogen" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/dogflowautogen</a></div><div style="margin-top:4px"><b>กลุ่มเฟซบุ๊ก</b> : <a href="https://www.facebook.com/groups/dogflow" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/groups/dogflow</a></div><div style="margin-top:4px"><b>โทร</b> : <a href="tel:0639698507" style="color:inherit;text-decoration:underline">063-969-850-7</a></div></div></div>
     <div class="box" id="grpTrial" hidden><h3>💬 เข้ากลุ่ม LINE สมาชิก DogFlow ทดลองใช้ฟรี</h3><p style="color:var(--mut);font-size:14px;margin:0 0 10px">สแกน QR Code ด้วยแอป LINE เพื่อเข้ากลุ่ม — สิทธิ์เฉพาะสมาชิก กรุณาอย่าแชร์ต่อ</p><img id="grpTrialQr" alt="QR Code เข้ากลุ่ม LINE สมาชิกทดลองใช้ฟรี" style="width:min(240px,100%);border-radius:12px;background:#fff;display:block"><div class="grpcontact" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e5e0d8);font-size:14px;line-height:1.7;overflow-wrap:anywhere"><h3 style="margin:0 0 6px">💬 สอบถามเพิ่มเติม</h3><div style="margin-top:4px"><b>เฟซบุ๊ก</b> : <a href="https://www.facebook.com/DogFlowAuto" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/DogFlowAuto</a></div><div style="margin-top:4px"><b>เพจเฟซบุ๊ก</b> : <a href="https://www.facebook.com/dogflowautogen" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/dogflowautogen</a></div><div style="margin-top:4px"><b>กลุ่มเฟซบุ๊ก</b> : <a href="https://www.facebook.com/groups/dogflow" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/groups/dogflow</a></div><div style="margin-top:4px"><b>โทร</b> : <a href="tel:0639698507" style="color:inherit;text-decoration:underline">063-969-850-7</a></div></div></div>
     <div class="box" id="aff" hidden>
@@ -75,11 +76,12 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
 <script src="vendor/supabase.js"></script>
 <script src="store.common.js?v=20261118q"></script>
 <script src="store.local.js?v=20261128a"></script>
-<script src="store.supabase.js?v=20261127tg"></script>
+<script src="store.supabase.js?v=20261130helper"></script>
 <script src="avatar.js"></script>
 <script src="vendor/qrcode.js?v=20261028a"></script>
 <script src="trial-text.js?v=20261125t"></script>
 <script src="trial-card.js?v=20261125f"></script>
+<script src="helper-card.js?v=20261130a"></script>
 <script>
 const $ = (s) => document.querySelector(s), E = DB.esc, B = DB.baht;
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._); t._ = setTimeout(() => t.classList.remove('on'), 2400); };
@@ -212,6 +214,7 @@ function render() {
   const guide = DB.settings().installGuide; $('#dlguide').innerHTML = can && guide ? `<details open style="margin-top:10px"><summary>📖 วิธีติดตั้งและเริ่มใช้งาน</summary><div style="white-space:pre-line;color:var(--mut);font-size:14px;margin-top:6px">${E(guide)}</div></details>` : '';
   paintAff(); paintFb();
   paintTrialGroup(keys.some((k) => !k.revoked && !k.trial));
+  if (window.HelperCard) HelperCard.paint($('#helper'), keys.map((k) => [k.key, !!k.revoked, k.expiresAt || ''].join(':')).join('|'));   // [2026-11-30]
   paintGroup(keys.some((k) => !k.revoked && !k.trial));   // กลุ่ม LINE ลูกค้า: เฉพาะผู้ซื้อ (คีย์ทดลองไม่นับ)
   $('#orders').innerHTML = orders.map((o) => `<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0">
     <div class="row"><b>${E(o.id)}</b><span class="tag ${ST[o.status][1]}">${ST[o.status][0]}</span></div>
