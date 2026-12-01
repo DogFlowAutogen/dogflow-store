@@ -227,6 +227,8 @@
     async trialQrUrl() {try { const r = await sb.storage.from('community').createSignedUrl('line-trial-qr.jpg', 300); return r.error ? '' : r.data.signedUrl; } catch (e) { return ''; } },
     latestRelease: (platform, product) => S.latest.find((x) => x.platform === (platform || 'windows') && (x.product || 'dogflow') === (product || 'dogflow')) || null,   // [2026-11-18] ต่อสินค้า (ค่าเริ่มต้น dogflow)
     // แอดมิน: ประกาศเวอร์ชันใหม่ให้ลูกค้าที่มีสิทธิ์ (แจ้งในโปรไฟล์ + เข้าคิวอีเมล) → คืนจำนวนผู้รับ
+    // [2026-12-01] คลิปจากช่อง YouTube ของร้าน (Edge Function youtube-feed) — ดึงไม่ได้คืน null เงียบๆ หน้าเว็บแสดงเฉพาะรายการเดิม
+    async youtubeVideos() { try { const { data, error } = await sb.functions.invoke('youtube-feed', { body: {} }); return !error && data && data.ok && Array.isArray(data.videos) ? data.videos : null; } catch (e) { return null; } },
     async countView(entity, id) { const { data, error } = await sb.rpc(entity === 'tutorials' ? 'tutorial_view' : entity === 'showcase' ? 'showcase_view' : 'work_view', { p_id: id }); if (error || data == null) return null; const w = DB.find(entity, id); if (w) w.views = Number(data) || 0; return Number(data) || 0; },   // นับยอดวิวผลงาน (ฟังก์ชันฝั่งฐานข้อมูลบวกทีละ 1) — ยังไม่ได้ลงฟังก์ชัน = คืน null เงียบๆ
     async announceRelease(id) { const { data, error } = await sb.rpc('announce_release', { p_release: id }); if (error) return fail(error); await Promise.all([loadReleases(), loadDynamic()]); emit(); return { ok: true, count: data }; },
     async setEmailUpdates(on) { const { error } = await sb.rpc('set_email_updates', { p_on: !!on }); if (error) return fail(error); if (S.me) S.me.emailUpdates = !!on; emit(); return { ok: true }; },
