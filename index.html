@@ -23,13 +23,42 @@ if(ok)return;window.__legacy=true;document.addEventListener('DOMContentLoaded',f
 d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">เบราว์เซอร์นี้ไม่รองรับ</h2><p style="line-height:1.8;max-width:520px;margin:0 auto">Internet Explorer และเบราว์เซอร์รุ่นเก่าไม่รองรับระบบชำระเงินและความปลอดภัยของเว็บนี้<br>กรุณาเปิดด้วย <b>Microsoft Edge</b>, <b>Google Chrome</b>, <b>Safari</b> หรือ <b>Firefox</b> รุ่นล่าสุด<br>ใช้ได้ทั้งคอมพิวเตอร์ แท็บเล็ต และโทรศัพท์</p>';document.body.appendChild(d);});})();
 </script>
 <link rel="stylesheet" href="style.css?v=20261127hv">
-<style>/* [2026-11-23] ป้ายเวอร์ชันหน้าแรก: เด่นขึ้น — ชิปชื่อโปรแกรม+เลขรุ่นสีเต็ม (DogFlow ส้ม / DogMeta ม่วง) ใช้ตัวแปรธีม อ่านได้ทั้งโหมดสว่าง/มืด */
-#ver{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin:0 0 16px}
-.vpill{--c:var(--accent);--c2:#f59e0b;display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 10px;max-width:100%;padding:7px 16px 7px 8px;border-radius:999px;border:1.5px solid var(--c);background:var(--surface);color:var(--fg);font-size:14px;font-weight:600;line-height:1.45;box-shadow:0 3px 14px color-mix(in srgb,var(--c) 28%,transparent)}
-.vpill.meta{--c:#7c3aed;--c2:#a78bfa}
-.vpill .vn{display:inline-flex;align-items:center;gap:8px;padding:3px 12px;border-radius:999px;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;font-weight:800;font-size:14.5px;letter-spacing:.2px;white-space:nowrap}
-.vpill .vn i{font-style:normal;font-weight:700;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.25);font-size:13px}
-.vpill .vt{color:var(--fg);font-weight:600}</style></head>
+<style>/* [2026-12-01 ผู้ใช้เลือกแบบ 1] การ์ดคู่แจ้งอัปเดตหน้าแรก (DogFlow ส้ม / DogMeta ม่วง) กดดูรายละเอียดรุ่นได้ · ใช้ตัวแปรธีม อ่านได้ทั้งสว่าง/มืด */
+#ver{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px;width:100%}
+.ucard,.relbox{--c:var(--accent);--c2:#f9a826}
+.ucard.meta,.relbox.meta{--c:#7c3aed;--c2:#a78bfa}
+.ucard{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-width:0;padding:15px;text-align:left;font-family:var(--font);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:18px;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}
+.ucard:after{content:"";position:absolute;width:150px;height:150px;right:-70px;top:-80px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 28%,transparent),transparent 70%)}
+.ucard:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 14px 30px color-mix(in srgb,var(--c) 22%,transparent)}
+.ucard:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.ucard span{display:block}
+.ucard .uc-top{display:flex;gap:10px;align-items:center}
+.uc-logo{width:40px;height:40px;flex:none;border-radius:12px;display:grid!important;place-items:center;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2))}
+.uc-logo svg{width:23px;height:23px;fill:currentColor}
+.uc-name{font-weight:800;font-size:15.5px;line-height:1.25}
+.uc-ver{font-family:var(--mono);font-weight:600;font-size:21px;line-height:1.25;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--c) 78%,var(--fg))}
+.ucard .uc-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;min-height:23px;font-size:12px;color:var(--muted)}
+.ucard .uc-new{display:inline-flex;align-items:center;gap:6px;padding:1px 9px;border-radius:99px;font-size:11.5px;font-weight:700;color:color-mix(in srgb,var(--c) 78%,var(--fg));background:color-mix(in srgb,var(--c) 13%,transparent)}
+.uc-new:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);animation:ucPing 1.8s infinite}
+@keyframes ucPing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+.ucard .uc-alert,.relbox .uc-alert{background:var(--warn-soft);color:var(--warn);border-radius:9px;padding:5px 10px;font-size:12.5px;font-weight:700;line-height:1.5}
+.ucard .uc-alert span,.ucard .uc-line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.uc-line{font-size:13px;line-height:1.55}
+.ucard .uc-more{display:flex;justify-content:space-between;margin-top:auto;padding-top:9px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:color-mix(in srgb,var(--c) 78%,var(--fg))}
+.uc-more i{font-style:normal;transition:transform .18s}.ucard:hover .uc-more i{transform:translateX(4px)}
+.mbox.relbox{width:min(520px,100%);padding:0;overflow:auto}
+.rel-head{display:flex;gap:13px;align-items:center;padding:18px;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2))}
+.rel-head .uc-logo{background:rgba(255,255,255,.22)}.relbox .rel-head h3{margin:0;font-size:19px;line-height:1.35}.rel-head p{margin:0;font-size:12.5px;opacity:.92}
+.rel-x{margin-left:auto;flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:17px;cursor:pointer}
+.rel-body{display:grid;gap:13px;padding:16px 18px 18px}
+.rel-facts{display:flex;flex-wrap:wrap;gap:6px}.rel-facts span{background:var(--surface2);border-radius:8px;padding:2px 10px;font-size:12px;color:var(--muted)}
+.rel-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rel-list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.rel-list li:before{content:"✓";width:20px;height:20px;margin-top:1px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--c) 13%,transparent);color:color-mix(in srgb,var(--c) 78%,var(--fg))}
+.rel-acts{display:flex;flex-wrap:wrap;gap:8px}
+.rel-go{border-radius:11px;padding:9px 18px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2))}
+@media(max-width:520px){#ver{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ucard,.uc-more i{transition:none}.uc-new:before{animation:none}}</style></head>
 <body>
 <div id="splash" role="status" aria-live="polite">
   <div class="sp-wrap"><span class="sp-son"></span><span class="sp-son s2"></span><span class="sp-son s3"></span>
@@ -58,7 +87,7 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
 
 <section class="hero"><div class="wrap">
   <div>
-    <div id="ver" style="display:flex;flex-direction:column;align-items:flex-start;gap:6px"></div>
+    <div id="ver"></div>
     <h1 id="hTitle">สร้างคลิปขายของ
 ด้วย AI อัตโนมัติ</h1><p id="hSub">Auto ปักตะกร้า · Flow Bot · Auto Story · Podcast · Viral Clips — AI คิดบท สร้างภาพ ทำคลิปมีเสียงพูดฉากละราว 8–10 วินาที ต่อได้หลายฉาก (สูงสุด 10 ฉาก ขึ้นกับแต่ละโหมด) แล้วปักตะกร้าและโพสต์ TikTok / Facebook / Shopee ให้เอง รันหลายบัญชีพร้อมกันได้</p>
     <div class="cta"><a class="btn gold" href="#shop" id="hCta"></a><a class="btn trial" href="profile.html#trial" id="trialCta">🎁 ทดลองฟรี</a><a class="btn line" id="lineBtn" target="_blank" rel="noopener" hidden>💬 ทักไลน์สอบถาม</a></div>
@@ -231,6 +260,7 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
   <button class="btn ghost sm" style="margin-top:10px" data-close>ปิด</button>
 </div></div>
 <div class="modal" id="mRules"><div class="mbox"><h3>📜 เงื่อนไขและกฎการใช้งาน</h3><div id="rulesTxt" style="white-space:pre-line;color:var(--mut);font-size:14px;margin:12px 0"></div><button class="btn sm" data-close>รับทราบ</button></div></div>
+<div class="modal" id="mRel"><div class="mbox relbox" id="relBox" role="dialog" aria-modal="true" aria-label="รายละเอียดรุ่นใหม่"></div></div>
 <div class="modal" id="mContact"><div class="mbox" style="width:min(520px,100%)">
   <div id="ctForm"><h3>✉ ส่งข้อความถึงทีมงาน</h3><p style="color:var(--mut);margin:0 0 4px;font-size:13.5px">กรอกแล้วกดส่ง ข้อความจะถึงอีเมลร้านโดยตรง ทีมงานตอบกลับทางอีเมลที่คุณกรอก</p>
     <form novalidate autocomplete="on">
@@ -275,15 +305,58 @@ const showErr = (el, arr) => { el.innerHTML = arr.map((x) => '• ' + E(x)).join
 /* ===== แสดงผลหน้าแรก ===== */
 document.addEventListener('click', async (e) => { const cp = e.target.closest('[data-copy]'); if (!cp) return; e.preventDefault(); const old = cp.textContent; try { await navigator.clipboard.writeText(cp.dataset.copy); cp.textContent = '✓ คัดลอกแล้ว'; } catch (x) { cp.textContent = 'ID: ' + cp.dataset.copy; } setTimeout(() => { cp.textContent = old; }, 2200); });   /* [2026-10-28] ปุ่มคัดลอก ID LINE ร้าน */
 document.addEventListener('click', (e) => { if (e.target.closest('[data-rules]')) { e.preventDefault(); $('#rulesTxt').textContent = DB.settings().rules || ''; openM('#mRules'); } });
+/* [2026-12-01 ผู้ใช้เลือกแบบ 1] การ์ดคู่แจ้งอัปเดต: ข้อมูลจากรุ่นล่าสุดที่เปิดให้ดาวน์โหลดของแต่ละโปรแกรม (public_latest_release) — ออกรุ่นใหม่แล้วเปลี่ยนเอง
+   ข้อความรุ่น: บรรทัดขึ้นต้น ⚠️ = คำเตือนบนการ์ด · บรรทัดอื่น = รายการเปลี่ยนแปลง · ป้าย "รุ่นใหม่" แสดง 7 วันนับจากวันออกรุ่น · DogMeta แสดงเมื่อมีรุ่นที่เปิดอยู่เท่านั้น */
+const REL_ICON = {
+  dogflow: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="10" r="2.3"/><circle cx="9.2" cy="5.6" r="2.3"/><circle cx="14.8" cy="5.6" r="2.3"/><circle cx="19" cy="10" r="2.3"/><path d="M12 10.5c-3.2 0-6.2 4.1-6.2 6.7 0 3 3 2.3 6.2 2.3s6.2.7 6.2-2.3c0-2.6-3-6.7-6.2-6.7z"/></svg>',
+  dogmeta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5C3.6 5 1.5 9.5 1.5 13.5c0 3 1.5 5 3.8 5 2.4 0 3.9-2.3 6.7-7 2.8 4.7 4.3 7 6.7 7 2.3 0 3.8-2 3.8-5C22.5 9.5 20.4 5 17 5c-2 0-3.5 1.6-5 3.8C10.5 6.6 9 5 7 5zm-.1 3c1.1 0 2.1 1 3.4 3-2.2 3.6-3.3 4.8-4.7 4.8-.9 0-1.4-.9-1.4-2.5C4.2 10.5 5.4 8 6.9 8zm10.2 0c1.5 0 2.7 2.5 2.7 5.3 0 1.6-.5 2.5-1.4 2.5-1.4 0-2.5-1.2-4.7-4.8 1.3-2 2.3-3 3.4-3z"/></svg>'
+};
+let relCards = {};
+function relInfo(key, name, r, ver) {
+  const lines = String((r && r.notes) || '').split(/\n/).map((x) => x.trim()).filter(Boolean);
+  const at = r && r.releasedAt ? new Date(r.releasedAt) : null, ok = at && !isNaN(at);
+  return { key, name, ver, r,
+    alerts: lines.filter((x) => x.startsWith('⚠')).map((x) => x.replace(/^⚠️?\s*/, '')),
+    items: lines.filter((x) => !x.startsWith('⚠')).map((x) => x.replace(/^[•\-*]\s*/, '')),
+    isNew: !!ok && Date.now() - at.getTime() < 7 * 86400000,
+    day: ok ? at.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'Asia/Bangkok' }) : '' };
+}
+function renderRelCards(lv, shownVer) {
+  const mv = DB.latestRelease && DB.latestRelease('windows', 'dogmeta');
+  const list = [relInfo('dogflow', 'DogFlow', lv, shownVer || '')];
+  if (mv && mv.product === 'dogmeta') list.push(relInfo('dogmeta', 'DogMeta', mv, (/^\d/.test(mv.version) ? 'v' : '') + mv.version));
+  relCards = {};
+  $('#ver').innerHTML = list.map((c) => { relCards[c.key] = c;
+    return '<button type="button" class="ucard' + (c.key === 'dogmeta' ? ' meta' : '') + '" data-rel="' + c.key + '" aria-haspopup="dialog">'
+      + '<span class="uc-top"><span class="uc-logo">' + REL_ICON[c.key] + '</span><span><span class="uc-name">' + E(c.name) + '</span><span class="uc-ver">' + E(c.ver) + '</span></span></span>'
+      + '<span class="uc-meta">' + (c.isNew ? '<span class="uc-new">รุ่นใหม่</span>' : '<span></span>') + '<span>' + E(c.day) + '</span></span>'
+      + (c.alerts[0] ? '<span class="uc-alert"><span>⚠️ ' + E(c.alerts[0]) + '</span></span>' : '')
+      + (c.items[0] ? '<span class="uc-line">' + E(c.items[0]) + '</span>' : '')
+      + '<span class="uc-more">ดูรายละเอียด <i>→</i></span></button>';
+  }).join('');
+}
+function openRel(key) {
+  const c = relCards[key]; if (!c) return; const r = c.r || {}, box = $('#relBox');
+  box.className = 'mbox relbox' + (key === 'dogmeta' ? ' meta' : '');
+  const facts = [r.releasedAt ? 'เผยแพร่ ' + E(DFCommon.thaiDateTime(r.releasedAt)) : '', r.sizeBytes ? 'ขนาด ' + (r.sizeBytes / 1e6).toFixed(1) + ' MB' : '', 'Windows'].filter(Boolean);
+  box.innerHTML = '<div class="rel-head"><span class="uc-logo">' + REL_ICON[key] + '</span><div><h3>' + E(c.name + ' ' + c.ver) + '</h3><p>มีอะไรใหม่ในรุ่นนี้</p></div><button type="button" class="rel-x" data-close aria-label="ปิด">✕</button></div>'
+    + '<div class="rel-body"><div class="rel-facts">' + facts.map((f) => '<span>' + f + '</span>').join('') + '</div>'
+    + c.alerts.map((a) => '<div class="uc-alert">⚠️ ' + E(a) + '</div>').join('')
+    + (c.items.length ? '<ul class="rel-list">' + c.items.map((x) => '<li><span>' + E(x) + '</span></li>').join('') + '</ul>' : '<p>ยังไม่มีรายละเอียดของรุ่นนี้</p>')
+    + '<div class="rel-acts"><a class="rel-go" href="profile.html#downloads">⬇ ดาวน์โหลด ' + E(c.name) + '</a><button type="button" class="btn sm" data-close>ปิด</button></div></div>';
+  openM('#mRel'); box.scrollTop = 0; box.querySelector('.rel-x').focus();
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-rel]'); if (b) openRel(b.dataset.rel); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#mRel').classList.contains('on')) { $('#mRel').classList.remove('on'); } });
 function renderStatic() {
   const lv = DB.latestRelease && DB.latestRelease('windows'); { const lm = DB.latestRelease && DB.latestRelease('windows', 'dogmeta'), one = (n, r) => 'เวอร์ชันล่าสุด ' + n + ' ' + (/^\d/.test(r.version) ? 'v' : '') + r.version + ' · อัปเดต ' + DFCommon.thaiDateTime(r.releasedAt), ls = []; if (lv) ls.push(one('DogFlow', lv)); if (lm && lm.product === 'dogmeta') ls.push(one('DogMeta', lm)); $('#verline').innerHTML = ls.map(E).join('<br>'); }   /* [2026-11-23] แสดงทั้ง DogFlow และ DogMeta */
   const s = DB.settings(); document.title = s.brand + ' · ร้านโปรแกรม AI';
   // [2026-10-14] ป้ายเวอร์ชันใช้เลขจริงจากรุ่นล่าสุดที่เปิดให้ดาวน์โหลด (public_latest_release) — ไม่ใช้ช่อง "เวอร์ชัน" ที่กรอกมือ (เคยค้างที่ v1.0) · ช่องในแอดมินเป็นแค่ค่าสำรองตอนยังไม่มีรุ่น/โหลดไม่ได้
   const shownVer = lv ? (/^\d/.test(lv.version) ? 'v' : '') + lv.version : s.version;
-  { const bw = (s.brand || '').trim().split(/\s+/), br = $('#brand'); br.className = 'lg'; br.innerHTML = '<b>' + E(bw[0] || '') + '</b>' + (bw.length > 1 ? '<small>' + E(bw.slice(1).join(' ')) + '</small>' : ''); }   /* [2026-10-28] โลโก้ 2 บรรทัด: ชื่อแบรนด์ + ส่วนที่เหลือตัวเล็ก */ /* [2026-11-23] ป้ายเวอร์ชันแสดงทีละโปรแกรม: "DogFlow v… · คำอธิบาย" และ "DogMeta v… · คำอธิบาย" — เลขรุ่นดึงจากรุ่นล่าสุดที่เปิดให้ดาวน์โหลดของแต่ละโปรแกรม (อัปเดตรุ่นแล้วเปลี่ยนเอง) · DogMeta แสดงเมื่อมีรุ่นที่เปิดอยู่เท่านั้น */ { const mv = DB.latestRelease && DB.latestRelease('windows', 'dogmeta'), vf = (r) => (/^\d/.test(r.version) ? 'v' : '') + r.version, rows = [['DogFlow', shownVer, '']]; if (mv && mv.product === 'dogmeta') rows.push(['DogMeta', vf(mv), ' meta']); $('#ver').innerHTML = rows.map((x) => '<span class="vpill' + x[2] + '"><span class="vn">' + E(x[0]) + ' <i>' + E(x[1]) + '</i></span><span class="vt">' + E(s.tagline) + '</span></span>').join(''); }
+  { const bw = (s.brand || '').trim().split(/\s+/), br = $('#brand'); br.className = 'lg'; br.innerHTML = '<b>' + E(bw[0] || '') + '</b>' + (bw.length > 1 ? '<small>' + E(bw.slice(1).join(' ')) + '</small>' : ''); }   /* [2026-10-28] โลโก้ 2 บรรทัด: ชื่อแบรนด์ + ส่วนที่เหลือตัวเล็ก */ renderRelCards(lv, shownVer);   /* [2026-12-01] การ์ดคู่แจ้งอัปเดต (แทนป้ายเวอร์ชันเดิม) */
   { const L = String(s.heroTitle || '').split(/\n/).map((x) => x.trim()).filter(Boolean); const hasSplit = L.length > 1 && /^.{6,}?\s*ด้วย\s/.test(L[0]), useSub = L.length >= 3 || hasSplit; let main = useSub ? L.slice(0, -1) : L; const sub = useSub ? L[L.length - 1] : '';   /* [2026-10-28] จัดหัวข้อ Hero เป็นลำดับชั้น: หัวข้อหลักสั้นพอดีคอลัมน์ (บรรทัดท้ายสีเน้น) + บรรทัดเล็กใต้หัวข้อ · บรรทัดเดียวที่ยาวมีคำ 'ด้วย' แยกเป็น 2 บรรทัดให้เอง */ if (main.length === 1) { const m = main[0].match(/^(.{6,}?)\s*(ด้วย\s.+)$/); if (m) main = [m[1], m[2]]; } $('#hTitle').innerHTML = main.map((t, i) => '<span class="h1-l' + (main.length > 1 && i === main.length - 1 ? ' acc' : '') + '">' + E(t) + '</span>').join('') + (sub ? '<small class="h1-sub">' + E(sub) + '</small>' : ''); } $('#hSub').textContent = s.heroSub; $('#hCta').textContent = s.heroCta + ' →';
   renderHeroStats(s);
-  $('#hImg').src = (!s.heroImage || /\/hero-v4\.webp(\?|$)/.test(s.heroImage)) ? 'assets/hero-v5.webp?v=20261101b' : s.heroImage;   /* [2026-11-01] รูปเดิมใน Supabase (hero-v4) ถูกแทนด้วยรูปแนวตั้งใหม่ในโฟลเดอร์ assets · ถ้าแอดมินอัปรูปอื่นเอง จะใช้รูปนั้น */
+  /* [2026-12-01] รูปใหม่ ไม่มีเลขเวอร์ชันในรูป (เลขรุ่นอยู่ที่การ์ดด้านซ้าย) */ $('#hImg').src = (!s.heroImage || /\/hero-v[45]\.webp(\?|$)/.test(s.heroImage)) ? 'assets/hero-v6.webp?v=20261201a' : s.heroImage;   /* [2026-11-01] รูปเดิมใน Supabase (hero-v4) ถูกแทนด้วยรูปแนวตั้งใหม่ในโฟลเดอร์ assets · ถ้าแอดมินอัปรูปอื่นเอง จะใช้รูปนั้น */
   const lid = (s.lineId || '').trim(), line = lid.charAt(0) === '@' ? 'https://line.me/R/ti/p/' + encodeURIComponent(lid).replace('%40', '@') : 'https://line.me/ti/p/~' + encodeURIComponent(lid);   /* [2026-10-28] ขึ้นต้น @ = บัญชี LINE Official (ลิงก์เพิ่มเพื่อน) · นอกนั้น = LINE ID ส่วนตัว */ $('#lineBtn').href = line; $('#lineBtn').hidden = !s.lineId;
   // [2026-10-31] บล็อกตัวแทนขาย: ตัวเลขทั้งหมดมาจากข้อมูลร้านจริง (ค่าคอมต่อแพ็กเกจ · วันพัก · ขั้นต่ำถอน) — ไม่มีค่าคอม/ปิดระบบ = ซ่อนบล็อก
   { const sec = $('#affiliate'), rt = DB.list('products').filter((p) => p.active && p.commission > 0).sort((a, b) => a.price - b.price), hold = Number(s.affHoldDays) || 7, mn = Number(s.affMin) || 300;
