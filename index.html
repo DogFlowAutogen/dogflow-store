@@ -58,6 +58,8 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
 .rel-acts{display:flex;flex-wrap:wrap;gap:8px}
 .rel-go{border-radius:11px;padding:9px 18px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2))}
 @media(max-width:520px){#ver{grid-template-columns:1fr}}
+/* [2026-12-01] รูปหลักใหม่มีข้อมูลเต็มช่วงกลาง — จอแคบครอป 3:4 (เดิม 1:1 จะตัดหัวข้อและรายการด้านล่าง) */
+@media(max-width:820px){.hero .heroimg img{aspect-ratio:3/4}}
 @media(prefers-reduced-motion:reduce){.ucard,.uc-more i{transition:none}.uc-new:before{animation:none}}</style></head>
 <body>
 <div id="splash" role="status" aria-live="polite">
@@ -356,7 +358,7 @@ function renderStatic() {
   { const bw = (s.brand || '').trim().split(/\s+/), br = $('#brand'); br.className = 'lg'; br.innerHTML = '<b>' + E(bw[0] || '') + '</b>' + (bw.length > 1 ? '<small>' + E(bw.slice(1).join(' ')) + '</small>' : ''); }   /* [2026-10-28] โลโก้ 2 บรรทัด: ชื่อแบรนด์ + ส่วนที่เหลือตัวเล็ก */ renderRelCards(lv, shownVer);   /* [2026-12-01] การ์ดคู่แจ้งอัปเดต (แทนป้ายเวอร์ชันเดิม) */
   { const L = String(s.heroTitle || '').split(/\n/).map((x) => x.trim()).filter(Boolean); const hasSplit = L.length > 1 && /^.{6,}?\s*ด้วย\s/.test(L[0]), useSub = L.length >= 3 || hasSplit; let main = useSub ? L.slice(0, -1) : L; const sub = useSub ? L[L.length - 1] : '';   /* [2026-10-28] จัดหัวข้อ Hero เป็นลำดับชั้น: หัวข้อหลักสั้นพอดีคอลัมน์ (บรรทัดท้ายสีเน้น) + บรรทัดเล็กใต้หัวข้อ · บรรทัดเดียวที่ยาวมีคำ 'ด้วย' แยกเป็น 2 บรรทัดให้เอง */ if (main.length === 1) { const m = main[0].match(/^(.{6,}?)\s*(ด้วย\s.+)$/); if (m) main = [m[1], m[2]]; } $('#hTitle').innerHTML = main.map((t, i) => '<span class="h1-l' + (main.length > 1 && i === main.length - 1 ? ' acc' : '') + '">' + E(t) + '</span>').join('') + (sub ? '<small class="h1-sub">' + E(sub) + '</small>' : ''); } $('#hSub').textContent = s.heroSub; $('#hCta').textContent = s.heroCta + ' →';
   renderHeroStats(s);
-  /* [2026-12-01] รูปใหม่ ไม่มีเลขเวอร์ชันในรูป (เลขรุ่นอยู่ที่การ์ดด้านซ้าย) */ $('#hImg').src = (!s.heroImage || /\/hero-v[45]\.webp(\?|$)/.test(s.heroImage)) ? 'assets/hero-v6.webp?v=20261201a' : s.heroImage;   /* [2026-11-01] รูปเดิมใน Supabase (hero-v4) ถูกแทนด้วยรูปแนวตั้งใหม่ในโฟลเดอร์ assets · ถ้าแอดมินอัปรูปอื่นเอง จะใช้รูปนั้น */
+  /* [2026-12-01] รูปใหม่ ไม่มีเลขเวอร์ชันในรูป (เลขรุ่นอยู่ที่การ์ดด้านซ้าย) */ $('#hImg').src = (!s.heroImage || /\/hero-v[4-6]\.webp(\?|$)/.test(s.heroImage)) ? 'assets/hero-v7.webp?v=20261201b' : s.heroImage;   /* [2026-11-01] รูปเดิมใน Supabase (hero-v4) ถูกแทนด้วยรูปแนวตั้งใหม่ในโฟลเดอร์ assets · ถ้าแอดมินอัปรูปอื่นเอง จะใช้รูปนั้น */
   const lid = (s.lineId || '').trim(), line = lid.charAt(0) === '@' ? 'https://line.me/R/ti/p/' + encodeURIComponent(lid).replace('%40', '@') : 'https://line.me/ti/p/~' + encodeURIComponent(lid);   /* [2026-10-28] ขึ้นต้น @ = บัญชี LINE Official (ลิงก์เพิ่มเพื่อน) · นอกนั้น = LINE ID ส่วนตัว */ $('#lineBtn').href = line; $('#lineBtn').hidden = !s.lineId;
   // [2026-10-31] บล็อกตัวแทนขาย: ตัวเลขทั้งหมดมาจากข้อมูลร้านจริง (ค่าคอมต่อแพ็กเกจ · วันพัก · ขั้นต่ำถอน) — ไม่มีค่าคอม/ปิดระบบ = ซ่อนบล็อก
   { const sec = $('#affiliate'), rt = DB.list('products').filter((p) => p.active && p.commission > 0).sort((a, b) => a.price - b.price), hold = Number(s.affHoldDays) || 7, mn = Number(s.affMin) || 300;
