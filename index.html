@@ -557,16 +557,19 @@ $('#tuts').onclick = (e) => { const c = e.target.closest('[data-tut]'); if (c) p
 // ปิดวิดีโอเมื่อปิดหน้าต่าง (หยุดเสียง)
 document.addEventListener('click', (e) => { if (e.target.closest('[data-close]') || e.target.classList.contains('modal')) $('#vBox').innerHTML = ''; });
 /* ===== ผลงานลูกค้า (คลิปแนวตั้ง) — การ์ด + กดเล่น (ตัวเล่นของแพลตฟอร์มโหลดตอนกดเท่านั้น กันการติดตามก่อนผู้ชมเลือกเล่น) ===== */
-let workFilter = '';
+let workFilter = '', workPage = 1;   // หน้าละ 10 คลิป · คลิปที่เพิ่มล่าสุดอยู่หน้าแรกเสมอ
 function renderWorks() {
-  const L = DB.list('works').filter((w) => w.active && w.consent).sort((a, b) => (a.sort || 0) - (b.sort || 0));   // แสดงเฉพาะที่ยืนยันว่าได้รับอนุญาตแล้ว
+  const L = DB.list('works').filter((w) => w.active && w.consent).sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')) || (a.sort || 0) - (b.sort || 0));   // ใหม่สุดก่อน (เพิ่มพร้อมกัน = ตามลำดับ) · แสดงเฉพาะที่ยืนยันว่าได้รับอนุญาตแล้ว
   $('#works').hidden = !L.length; $('#navWorks').hidden = !L.length; if (!L.length) return;
   const info = (w) => DFCommon.clip(w.url) || { platform: 'other', label: 'ลิงก์', icon: '🔗', thumb: '' };
   const ps = [...new Map(L.map((w) => [info(w).platform, info(w)])).values()];
   if (workFilter && !ps.some((p) => p.platform === workFilter)) workFilter = '';
   $('#workTabs').innerHTML = ps.length > 1 ? '<button class="chip' + (workFilter ? '' : ' on') + '" data-wf="">ทั้งหมด</button>' + ps.map((p) => '<button class="chip' + (workFilter === p.platform ? ' on' : '') + '" data-wf="' + E(p.platform) + '">' + p.icon + ' ' + E(p.label) + '</button>').join('') : '';
-  $('#workList').innerHTML = L.filter((w) => !workFilter || info(w).platform === workFilter).map((w) => { const c = info(w), th = w.thumb || c.thumb;
+  const LF = L.filter((w) => !workFilter || info(w).platform === workFilter), PG = Math.max(1, Math.ceil(LF.length / 10)); if (workPage > PG) workPage = PG;
+  $('#workList').innerHTML = LF.slice((workPage - 1) * 10, workPage * 10).map((w) => { const c = info(w), th = w.thumb || c.thumb;
     return '<article class="wk" data-work="' + E(w.id) + '" tabindex="0" role="button" aria-label="เล่นคลิป ' + E(w.title || w.creator || '') + '"><div class="wkp">' + (th ? '<img src="' + E(th) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') + '<span class="wki">' + c.icon + '</span><span class="wkb">' + c.icon + ' ' + E(c.label) + '</span><span class="wkpl">▶</span>' + (w.views != null ? '<span class="wkv" data-v="works:' + E(w.id) + '" title="ยอดเข้าชม">👁 ' + fmtViews(w.views) + '</span>' : '') + '</div><div class="wkt">' + (w.title ? '<b>' + E(w.title) + '</b>' : '') + (w.creator ? '<small' + (w.title ? '' : ' class="only"') + '>โดย ' + E(w.creator) + '</small>' : '') + (w.bot ? '<small class="wkbot" title="สร้างด้วย Bot">🤖 ' + E(w.bot) + '</small>' : '') + '</div></article>'; }).join('');   // ไม่มีชื่อคลิป = แสดงเฉพาะ "โดย @เครดิต"
+  let pg = $('#workPager'); if (!pg) { pg = document.createElement('div'); pg.id = 'workPager'; pg.className = 'chips'; pg.style.cssText = 'justify-content:center;margin:6px 0 0'; $('#workList').after(pg); }
+  pg.innerHTML = PG > 1 ? '<button class="chip" data-wp="' + (workPage - 1) + '"' + (workPage > 1 ? '' : ' disabled') + '>‹</button>' + Array.from({ length: PG }, (_, i) => '<button class="chip' + (i + 1 === workPage ? ' on' : '') + '" data-wp="' + (i + 1) + '">' + (i + 1) + '</button>').join('') + '<button class="chip" data-wp="' + (workPage + 1) + '"' + (workPage < PG ? '' : ' disabled') + '>›</button>' : '';
 }
 function fmtViews(n) { n = Number(n) || 0; return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : String(n); }
 // นับยอดวิวเมื่อกดเล่น — เบราว์เซอร์เดิมนับซ้ำคลิปเดิมได้อีกครั้งหลัง 6 ชม. (กันกดรัวปั่นยอด)
@@ -595,7 +598,8 @@ function fitModal(sel) {
   const over = bx.scrollHeight - bx.clientHeight; if (over > 0) bx.style.setProperty('--wh', Math.max(80, base - over - 2) + 'px');
 }
 window.addEventListener('resize', () => { fitModal('#mWork'); fitModal('#mVideo'); });
-$('#workTabs').onclick = (e) => { const b = e.target.closest('[data-wf]'); if (!b) return; workFilter = b.dataset.wf; renderWorks(); };
+$('#workTabs').onclick = (e) => { const b = e.target.closest('[data-wf]'); if (!b) return; workFilter = b.dataset.wf; workPage = 1; renderWorks(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-wp]'); if (!b || b.disabled) return; workPage = Number(b.dataset.wp) || 1; renderWorks(); $('#works').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 $('#workList').onclick = (e) => { const c = e.target.closest('[data-work]'); if (c) playWork(c.dataset.work); };
 $('#workList').onkeydown = (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-work]')) { e.preventDefault(); playWork(e.target.closest('[data-work]').dataset.work); } };
 document.addEventListener('click', (e) => { if (e.target.closest('[data-close]') || e.target.classList.contains('modal')) $('#wBox').innerHTML = ''; });   // ปิดหน้าต่าง = หยุดเสียง/ถอดตัวเล่นทันที
