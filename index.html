@@ -183,7 +183,7 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
   </div><p style="margin-top:18px"><a class="btn" href="profile.html#downloads">💿 ไปหน้าดาวน์โหลด (สำหรับสมาชิก)</a></p></div></section>
 
 <section class="sec" id="works" hidden><div class="wrap"><h2>ผลงานลูกค้า</h2><p class="sub">ตัวอย่างคลิปแนวตั้งที่สร้างด้วย DogFlow — กดเพื่อดูในหน้านี้ได้เลย</p><div class="chips" id="workTabs"></div><div class="wks" id="workList"></div></div></section>
-<section class="sec" id="guide" hidden><div class="wrap"><h2>คู่มือการใช้งานโปรแกรม</h2><p class="sub">ดูวิดีโอสอนทีละขั้นตอน</p><div class="grid" id="tuts"></div><div class="tmore"><button type="button" class="btn gold" id="tutMore" hidden></button></div></div></section>
+<section class="sec" id="guide" hidden><div class="wrap"><h2>คู่มือการใช้งานโปรแกรม</h2><p class="sub">ดูวิดีโอสอนทีละขั้นตอน</p><div class="chips" id="tutTabs"></div><div class="grid" id="tuts"></div><div class="tmore"><button type="button" class="btn gold" id="tutMore" hidden></button></div></div></section>
 <section class="sec" id="reviews" hidden><div class="wrap"><h2>รีวิวจากลูกค้า</h2><p class="sub"></p><div class="rv" id="rv"></div></div></section>
 <section class="sec" id="trust" hidden><div class="wrap"><span class="eyebrow">ซื้ออย่างมั่นใจ</span><h2>ทุกขั้นตอนโปร่งใส ตรวจสอบได้ในบัญชีของคุณ</h2><p class="sub">ตั้งแต่ทดลองใช้ ชำระเงิน รับคีย์ ไปจนถึงอัปเดตโปรแกรม ทำผ่านเว็บร้านนี้ทั้งหมด</p>
   <div class="feat">
@@ -495,12 +495,17 @@ async function loadYtVideos() {
   renderTuts(); const m = /^#t=(yt-[\w-]+)$/.exec(location.hash); if (m && !$('#mVideo').classList.contains('on')) openDeep();   // ลิงก์แชร์ตรงไปยังคลิป YouTube
   loadYtViews();
 }
+// [2026-12-16 ผู้ใช้สั่ง] การ์ดคู่มือมี 2 แถบ: "คู่มือ" (ชื่อคลิปขึ้นต้น Ep…) และ "ตัวอย่างการทำงานของโปรแกรม" (ชื่ออื่นทั้งหมด) · แถบแรกคือคู่มือ
+let tutTab = 'guide';
+const isGuideTut = (t) => /^\s*ep\s*\d/i.test(String(t.title || ''));
+const tutTabList = () => tutList().filter((t) => (tutTab === 'guide') === isGuideTut(t));
 const TUT_HOME = 8;
 function renderTuts() {
-  const L = tutList(); $('#guide').hidden = !L.length;
+  const A = tutList(); $('#guide').hidden = !A.length; const L = tutTabList();
+  $('#tutTabs').innerHTML = [['guide', '📘 คู่มือ'], ['demo', '🎬 ตัวอย่างการทำงานของโปรแกรม']].map((x) => '<button type="button" class="chip' + (tutTab === x[0] ? ' on' : '') + '" data-tt="' + x[0] + '">' + x[1] + '</button>').join('');
   const more = $('#tutMore'); more.hidden = L.length <= TUT_HOME; more.textContent = 'ดูคลิปเพิ่มเติม (ทั้งหมด ' + L.length + ' คลิป)';
   if ($('#mGuide').classList.contains('on')) renderGuideList();
-  $('#tuts').innerHTML = L.slice(0, TUT_HOME).map((t) => { const em = t.kind === 'link' ? DB.embed(t.url) : null;
+  $('#tuts').innerHTML = !L.length ? '<p style="color:var(--muted)">ยังไม่มีคลิปในหมวดนี้</p>' : L.slice(0, TUT_HOME).map((t) => { const em = t.kind === 'link' ? DB.embed(t.url) : null;
     return `<article class="pc" data-tut="${E(t.id)}" style="cursor:pointer"><div class="pic" style="font-size:54px">${(t.thumb || (em && em.thumb)) ? `<img src="${E(t.thumb || em.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '▶️'}${t.views != null ? `<span class="wkv" data-v="tutorials:${E(t.id)}" title="ยอดเข้าชม">👁 ${fmtViews(t.views)}</span>` : ''}</div><div class="bd"><h3>${E(t.title)}</h3><div class="d">${E(t.desc || '')}</div><span class="btn sm">▶ ดูวิดีโอ</span></div></article>`; }).join('');
 }
 // ตัวเล่นคู่มือ: ขนาดผูกกับความสูงจอ (--wh) เหมือนหน้าต่างผลงานลูกค้า — เห็นครบทุกส่วน (ชื่อ/วิดีโอ/คำอธิบาย/ปุ่มปิด) โดยไม่มีแถบเลื่อน · วิดีโอที่อัปโหลดปรับตามสัดส่วนจริงเมื่อโหลดข้อมูลแล้ว
@@ -525,7 +530,7 @@ let gSel = '';
 const tutThumb = (t) => { const em = t.kind === 'link' ? DB.embed(t.url) : null; return t.thumb || (em && em.thumb) || ''; };
 const tutImg = (src) => (src ? '<img src="' + E(src) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '');
 function renderGuideList() {
-  const all = tutList(), q = $('#gQ').value.trim().toLowerCase(), L = all.filter((t) => !q || (t.title + ' ' + (t.desc || '')).toLowerCase().includes(q));
+  const all = tutTabList(), q = $('#gQ').value.trim().toLowerCase(), L = all.filter((t) => !q || (t.title + ' ' + (t.desc || '')).toLowerCase().includes(q));
   $('#gH').textContent = 'คลิปคู่มือทั้งหมด (' + all.length + ')';
   $('#gList').innerHTML = L.map((t) => '<button type="button" class="gdrow' + (t.id === gSel ? ' on' : '') + '" data-g="' + E(t.id) + '"><i>' + tutImg(tutThumb(t)) + '</i><span>' + E(t.title) + '</span></button>').join('') || '<p style="padding:10px;color:var(--muted)">ไม่พบคลิปที่ค้นหา</p>';
 }
@@ -547,12 +552,13 @@ async function playGuide() {
   else link(em.src);
 }
 const stopGuide = () => { $('#gBox').innerHTML = ''; };
-$('#tutMore').onclick = () => { const L = tutList(); if (!L.length) return; $('#gQ').value = ''; gSel = L[0].id; openM('#mGuide'); renderGuideList(); showGuide(gSel, false); $('#gList').scrollTop = 0; };
+$('#tutMore').onclick = () => { const L = tutTabList(); if (!L.length) return; $('#gQ').value = ''; gSel = L[0].id; openM('#mGuide'); renderGuideList(); showGuide(gSel, false); $('#gList').scrollTop = 0; };
 $('#gQ').oninput = renderGuideList;
 $('#gList').onclick = (e) => { const c = e.target.closest('[data-g]'); if (c) showGuide(c.dataset.g, true); };
 $('#gBox').onclick = (e) => { if (e.target.closest('.gplay')) playGuide(); };
 document.addEventListener('click', (e) => { if (e.target.closest('[data-close]') || e.target.classList.contains('modal')) stopGuide(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#mGuide').classList.contains('on')) { $('#mGuide').classList.remove('on'); stopGuide(); } });
+$('#tutTabs').onclick = (e) => { const b = e.target.closest('[data-tt]'); if (b && b.dataset.tt !== tutTab) { tutTab = b.dataset.tt; renderTuts(); } };
 $('#tuts').onclick = (e) => { const c = e.target.closest('[data-tut]'); if (c) playTut(c.dataset.tut); };
 // ปิดวิดีโอเมื่อปิดหน้าต่าง (หยุดเสียง)
 document.addEventListener('click', (e) => { if (e.target.closest('[data-close]') || e.target.classList.contains('modal')) $('#vBox').innerHTML = ''; });
