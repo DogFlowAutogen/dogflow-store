@@ -502,7 +502,7 @@ const tutTabList = () => tutList().filter((t) => (tutTab === 'guide') === isGuid
 const TUT_HOME = 8;
 function renderTuts() {
   const A = tutList(); $('#guide').hidden = !A.length; const L = tutTabList();
-  $('#tutTabs').innerHTML = [['guide', '📘 คู่มือ'], ['demo', '🎬 ตัวอย่างการทำงานของโปรแกรม']].map((x) => '<button type="button" class="chip' + (tutTab === x[0] ? ' on' : '') + '" data-tt="' + x[0] + '">' + x[1] + '</button>').join('');
+  $('#tutTabs').innerHTML = [['guide', '📘 คู่มือการใช้งานโปรแกรม'], ['demo', '🎬 ตัวอย่างการทำงานของโปรแกรม']].map((x) => '<button type="button" class="chip' + (tutTab === x[0] ? ' on' : '') + '" data-tt="' + x[0] + '">' + x[1] + '</button>').join('');
   const more = $('#tutMore'); more.hidden = L.length <= TUT_HOME; more.textContent = 'ดูคลิปเพิ่มเติม (ทั้งหมด ' + L.length + ' คลิป)';
   if ($('#mGuide').classList.contains('on')) renderGuideList();
   $('#tuts').innerHTML = !L.length ? '<p style="color:var(--muted)">ยังไม่มีคลิปในหมวดนี้</p>' : L.slice(0, TUT_HOME).map((t) => { const em = t.kind === 'link' ? DB.embed(t.url) : null;
