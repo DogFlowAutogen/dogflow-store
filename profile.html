@@ -181,6 +181,37 @@ document.addEventListener('click', async (e) => {
   if (e.target.closest('#trialMetaCancel')) { if (!confirm('ยกเลิกคำขอทดลองใช้ฟรี DogMeta?')) return; const r = await trialDo(() => DB.cancelTrialRequest('dogmeta')); toast(r.ok ? 'ยกเลิกคำขอแล้ว' : r.errors.join(' ')); return; }
   if (e.target.closest('#trialCancel')) { if (!confirm('ยกเลิกคำขอทดลองใช้ฟรี?')) return; const r = await trialDo(() => DB.cancelTrialRequest()); toast(r.ok ? 'ยกเลิกคำขอแล้ว' : r.errors.join(' ')); }
 });
+/* [2026-12-18] สถานะอายุคีย์: วันหมด = valid_until (ต่อแล้ว) หรือ วันออก + จำนวนวันของแพ็กเกจ · 0 วัน = ตลอดชีพ · ไม่ทราบ = ไม่แสดง
+   เกณฑ์ปุ่มต้องตรงกับ issue-keys: แพ็กเกจเดิม หมดแล้วหรือเหลือไม่เกิน 30 วัน และระบบต่อ "ดอกที่หมดก่อน" */
+const RENEW_DAYS = 30;
+function keyLife(keys, orders) {
+  const out = new Map(), DAY = 86400000, info = [];
+  keys.forEach((k) => {
+    if (k.trial || k.revoked) return;
+    const pid = String(k.slot || '').split('#')[0], o = orders.find((x) => x.id === k.orderId);
+    const it = o && (o.items || []).find((i) => i.id === pid), p = DB.list('products').find((x) => x.id === pid);
+    const days = it && it.lic_days != null ? Number(it.lic_days) : p ? Number(p.licenseDays) : NaN;
+    if (!k.validUntil && days === 0) { out.set(k, '<div style="margin-top:6px"><span class="tag okk">ตลอดชีพ</span></div>'); return; }
+    const until = k.validUntil ? new Date(k.validUntil).getTime() : days > 0 ? new Date(k.issuedAt).getTime() + days * DAY : NaN;
+    if (until) info.push({ k, pid, p, until, group: pid + '|' + (k.productId || 'dogflow') });
+  });
+  info.sort((a, b) => a.until - b.until);
+  const taken = new Set();
+  info.forEach(({ k, pid, p, until, group }) => {
+    const left = Math.ceil((until - Date.now()) / DAY), dead = until <= Date.now(), near = !dead && left <= Math.min(RENEW_DAYS, 7);
+    const tag = dead ? '<span class="tag err">หมดอายุ</span>' : near ? '<span class="tag warn">ใกล้หมด · เหลือ ' + left + ' วัน</span>' : '<span class="tag okk">ใช้งานได้ · เหลือ ' + left + ' วัน</span>';
+    let act = '', note = '';
+    if (!dead && left > RENEW_DAYS) note = 'ต่ออายุได้เมื่อเหลือไม่เกิน ' + RENEW_DAYS + ' วัน';
+    else if (taken.has(group)) note = 'ระบบจะต่อคีย์ที่หมดอายุก่อน — ดอกนี้ต่อได้หลังดอกนั้น';
+    else {
+      taken.add(group);
+      if (p && p.active !== false) act = '<a class="btn sm gold" href="index.html#renew=' + encodeURIComponent(pid) + '">🔄 ต่ออายุ</a>';
+      else note = 'แพ็กเกจเดิมปิดจำหน่ายแล้ว — ทักแอดมินเพื่อต่ออายุ';
+    }
+    out.set(k, '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">' + tag + '<span style="font-size:12.5px;color:var(--mut)">' + (dead ? 'หมดเมื่อ ' : 'ใช้ได้ถึง ') + new Date(until).toLocaleDateString('th-TH') + (note ? ' · ' + note : '') + '</span>' + act + '</div>');
+  });
+  return out;
+}
 function render() {
   const m = DB.me(); $('#guest').hidden = !!m; $('#app').hidden = !m; $('#out').hidden = !m; if (!m) return;
   const orders = DB.list('orders').filter((o) => o.memberId === m.id), keys = orders.flatMap((o) => (o.licenseKeys || []).filter((k) => !k.renewed).map((k) => Object.assign({ orderId: o.id }, k)))
@@ -198,7 +229,8 @@ function render() {
   { const ts = DB.trialStatus && DB.trialStatus(), lock = true; f.phone.readOnly = lock; f.phone.title = 'เบอร์โทรล็อกตั้งแต่สมัคร (เหมือนอีเมล) — ติดต่อทีมงานหากต้องแก้';   /* [2026-10-28] ล็อกเบอร์ตลอดตั้งแต่สมัคร ไม่ขึ้นกับสถานะทดลอง */
     let nt = $('#phoneLockNote'); if (lock && !nt) { nt = document.createElement('div'); nt.id = 'phoneLockNote'; nt.style.cssText = 'font-size:11.5px;color:var(--mut);margin-top:4px'; nt.textContent = '🔒 เบอร์โทรแก้เองไม่ได้ (ล็อกตั้งแต่สมัคร เหมือนอีเมล) — ติดต่อทีมงานหากเบอร์เดิมใช้ไม่ได้'; f.phone.parentNode.appendChild(nt); } else if (!lock && nt) nt.remove(); } $('#emUpd').checked = m.emailUpdates !== false;
   if (lastKeys >= 0 && keys.length > lastKeys) toast('🎉 มี License key ใหม่เข้าโปรไฟล์ของคุณแล้ว'); lastKeys = keys.length;
-  $('#keys').innerHTML = keys.map((k) => `<div class="key"><div style="flex:1"><div style="font-size:13px;color:var(--mut)">${E(k.product)} · ${k.trial ? 'ทดลอง ' + (k.trialDays || 1) + ' วัน · เริ่มนับเมื่อเปิดใช้ในโปรแกรมครั้งแรก · ต้องเริ่มใช้ภายใน ' + new Date(k.expiresAt).toLocaleDateString('th-TH') : 'ออเดอร์ ' + E(k.orderId)} · ออกเมื่อ ${new Date(k.issuedAt).toLocaleString('th-TH')}${k.validUntil ? ' · ต่ออายุแล้ว ใช้ได้ถึง ' + new Date(k.validUntil).toLocaleDateString('th-TH') : ''}</div><code>${E(k.key)}</code>${k.trial && !k.revoked ? '<div style="font-size:12.5px;color:var(--mut);margin-top:4px">ซื้อแพ็กเกจแล้วคีย์นี้จะถูกอัปเกรดให้ — ใช้คีย์เดิมต่อได้ ไม่ต้องใส่คีย์ใหม่</div>' : ''}</div>${k.revoked ? '<span class="tag err">ถูกระงับ</span>' : k.trial && new Date(k.expiresAt) < new Date() ? '<span class="tag err">เลยกำหนดเริ่มใช้</span> <a class="btn sm gold" href="index.html#shop">🛒 ซื้อแพ็กเกจ</a>' : `<button class="btn sm" data-copy="${E(k.key)}">📋 คัดลอก</button>`}</div>`).join('')
+  const life = keyLife(keys, orders);   // [2026-12-18] วันหมดอายุ + ปุ่มต่ออายุ (ระยะ 1)
+  $('#keys').innerHTML = keys.map((k) => `<div class="key"><div style="flex:1"><div style="font-size:13px;color:var(--mut)">${E(k.product)} · ${k.trial ? 'ทดลอง ' + (k.trialDays || 1) + ' วัน · เริ่มนับเมื่อเปิดใช้ในโปรแกรมครั้งแรก · ต้องเริ่มใช้ภายใน ' + new Date(k.expiresAt).toLocaleDateString('th-TH') : 'ออเดอร์ ' + E(k.orderId)} · ออกเมื่อ ${new Date(k.issuedAt).toLocaleString('th-TH')}</div><code>${E(k.key)}</code>${life.get(k) || ''}${k.trial && !k.revoked ? '<div style="font-size:12.5px;color:var(--mut);margin-top:4px">ซื้อแพ็กเกจแล้วคีย์นี้จะถูกอัปเกรดให้ — ใช้คีย์เดิมต่อได้ ไม่ต้องใส่คีย์ใหม่</div>' : ''}</div>${k.revoked ? '<span class="tag err">ถูกระงับ</span>' : k.trial && new Date(k.expiresAt) < new Date() ? '<span class="tag err">เลยกำหนดเริ่มใช้</span> <a class="btn sm gold" href="index.html#shop">🛒 ซื้อแพ็กเกจ</a>' : `<button class="btn sm" data-copy="${E(k.key)}">📋 คัดลอก</button>`}</div>`).join('')
     || '<p style="color:var(--mut)">ยังไม่มีคีย์ — เมื่อชำระเงินและแอดมินตรวจสลิปผ่านแล้ว คีย์จะขึ้นที่นี่</p>';
   const rel = DB.list('releases').filter((r) => r.active && /\.exe$/i.test(r.fileName || '')).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)), can = !!(DB.canDownload && DB.canDownload()) && rel.length > 0;
   const PL = { windows: 'Windows', mac: 'macOS', linux: 'Linux', other: 'อื่น ๆ' };

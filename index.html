@@ -929,7 +929,16 @@ const afterConfirm = () => { if (/access_token=/.test(location.hash) && /[#&]typ
 const confirmLinkError = () => { const h = new URLSearchParams(location.hash.replace(/^#/, '')), code = h.get('error_code') || (h.get('error') && h.get('error_description') ? h.get('error') : '');
   if (!code) return; history.replaceState(null, '', location.pathname + location.search); needLogin(null, false);
   showErr($('#eLog'), /otp_expired|access_denied/.test(code) ? ['ลิงก์ยืนยันอีเมลหมดอายุหรือถูกใช้ไปแล้ว — ถ้ายืนยันแล้ว เข้าสู่ระบบได้เลย · ถ้ายังไม่ได้ยืนยัน กรอกอีเมลแล้วกด "ยังไม่ได้รับอีเมลยืนยัน? ส่งอีกครั้ง" ด้านล่าง'] : ['ลิงก์ในอีเมลไม่ถูกต้อง — กรอกอีเมลแล้วกด "ส่งอีกครั้ง" เพื่อขอลิงก์ใหม่']); };
-DB.init().then(boot).then(afterConfirm).then(confirmLinkError).then(DFCommon.hideSplash, (e) => { DFCommon.hideSplash(); fatal(e); });
+/* [2026-12-18] ปุ่ม "ต่ออายุ" ในโปรไฟล์ → ใส่แพ็กเกจเดิม 1 ชิ้นลงตะกร้าแล้วเปิดตะกร้า (กดซ้ำ/รีเฟรชไม่เพิ่มซ้ำ) */
+const renewLink = () => {
+  const m = /^#renew=([\w-]+)$/.exec(location.hash); if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  const p = DB.find('products', m[1]);
+  if (!p || p.active === false) { toast('แพ็กเกจเดิมปิดจำหน่ายแล้ว ทักแอดมินเพื่อต่ออายุ'); return; }
+  if (!cart.some((l) => l.id === p.id)) { cart.push({ id: p.id, qty: 1 }); saveCart(); }
+  $('#cartBtn').click();
+};
+DB.init().then(boot).then(renewLink).then(afterConfirm).then(confirmLinkError).then(DFCommon.hideSplash, (e) => { DFCommon.hideSplash(); fatal(e); });
 </script>
 <script src="site-track.js?v=20261031a" data-page="home"></script>
 </body>
