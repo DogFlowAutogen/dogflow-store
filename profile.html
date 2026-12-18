@@ -81,7 +81,6 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
 <div class="modal" id="mTrial"><div class="mbox" style="width:min(640px,100%);max-height:90vh;overflow:auto"><div id="trial" hidden></div><div id="trialMeta" hidden style="margin-top:12px"></div><button class="btn ghost" type="button" data-trx style="width:100%;margin-top:12px">ปิด</button></div></div>
 <div class="modal" id="mRenew"><div class="mbox" style="width:min(420px,100%)"><h3 id="rnTitle" style="margin:0"></h3><div id="rnSub" style="font-size:12.5px;color:var(--mut);word-break:break-all"></div><div id="rnPacks"></div><button class="btn ghost" type="button" data-rnx style="width:100%;margin-top:10px">ปิด</button></div></div>
 <div class="modal" id="mRel"><div class="mbox" style="width:min(520px,100%)"><h3 id="relTitle" style="margin:0"></h3><div id="relMeta" style="font-size:12.5px;color:var(--mut)"></div><ul id="relNotes" style="padding-left:20px;font-size:14px;max-height:50vh;overflow:auto"></ul><details id="relSha" style="font-size:12px;color:var(--mut)"><summary>SHA-256 (ตรวจไฟล์)</summary><code id="relShaV" style="word-break:break-all;user-select:all"></code></details><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn ghost" type="button" data-relx>ปิด</button><button class="btn gold" type="button" id="relGo">⬇ ดาวน์โหลด</button></div></div></div>
-<div class="modal" id="mNotice"><div class="mbox" style="width:min(480px,100%)"><h3>🔔 มีการแจ้งเตือนใหม่</h3><p style="color:var(--mut);font-size:14px" id="noticePv"></p><div style="display:flex;gap:8px"><button class="btn gold" id="noticeGo" type="button">ไปดูการแจ้งเตือน</button><button class="btn ghost" type="button" data-noticeclose>ปิด</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script src="config.js"></script>
 <script src="pw-eye.js?v=20261014a" defer></script>
@@ -99,7 +98,7 @@ const $ = (s) => document.querySelector(s), E = DB.esc, B = DB.baht;
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._); t._ = setTimeout(() => t.classList.remove('on'), 2400); };
 const showErr = (el, a) => (el.innerHTML = a.map((x) => '• ' + E(x)).join('<br>'));
 const ST = { pending: ['รอชำระเงิน', 'pending'], review: ['รอตรวจสลิป', 'paid'], paid: ['ชำระแล้ว', 'done'], rejected: ['สลิปไม่ผ่าน', 'cancelled'], cancelled: ['ยกเลิก', 'cancelled'], done: ['เสร็จสิ้น', 'done'] };
-let lastKeys = -1, noticePopupShown = false;
+let lastKeys = -1;
 
 // QR กลุ่ม LINE: แสดงเมื่อมีคีย์ที่ไม่ถูกระงับ + ฐานข้อมูลยืนยันสิทธิ์ (ได้ signed URL) — แคช 4 นาทีไม่ให้ขอใหม่ทุกครั้งที่วาดหน้า
 let grpAt = 0, grpUrl = '';
@@ -283,8 +282,6 @@ function render() {
   $('#unr').hidden = !un; $('#unr').textContent = un + ' ใหม่'; $('#readAll').hidden = !un;
   $('#bellUn').hidden = !un; $('#bellUn').textContent = un > 9 ? '9+' : un;
   $('#nlist').innerHTML = ns.map((n) => `<div class="hl" style="${n.type === 'violation' || n.type === 'ban' ? 'border-color:var(--err)' : n.type === 'warning' ? 'border-color:var(--gold)' : ''};${n.read ? 'opacity:.65' : ''}"><span>${ic[n.type] || ''}</span><span style="flex:1"><b>${E(n.title)}</b>${n.read ? '' : ' <span class="tag err">ใหม่</span>'}<br><span style="color:var(--mut);font-size:14px">${E(n.body)}</span><br><small style="color:var(--mut)">${new Date(n.createdAt).toLocaleString('th-TH')}</small></span>${n.read ? '' : `<button class="btn sm ghost" data-read="${E(n.id)}">อ่านแล้ว</button>`}</div>`).join('') || '<p style="color:var(--mut)">ไม่มีการแจ้งเตือน</p>';
-  // [2026-11-16] เข้าโปรไฟล์ครั้งแรกของเซสชันนี้ ถ้ามีแจ้งเตือนที่ยังไม่อ่าน ให้ป๊อบอัพเตือนครั้งเดียว (ย้ายกล่องไปท้ายหน้าแล้ว ผู้ใช้อาจไม่เลื่อนไปเห็น)
-  if (!noticePopupShown) { noticePopupShown = true; if (un) { const top = ns.find((n) => !n.read); $('#noticePv').textContent = (ic[top.type] || '') + ' ' + top.title + (un > 1 ? ` (และอีก ${un - 1} รายการ)` : ''); $('#mNotice').classList.add('on'); } }
   $('#kOrd').textContent = orders.length; $('#kKey').textContent = keys.length; $('#emro').value = m.email;
   const f = $('#fProf'); if (document.activeElement.form !== f) { f.name.value = m.name; f.phone.value = m.phone; }
   // [2026-10-28] ล็อกช่องเบอร์โทรเมื่อมีคำขอ/สิทธิ์ทดลองใช้ฟรีแล้ว (กันแก้เบอร์เพื่อเลี่ยงด่านกันซ้ำ) — ฝั่งเซิร์ฟเวอร์ตรวจซ้ำที่ update_profile
@@ -432,8 +429,6 @@ $('#aff').addEventListener('submit', async (e) => { if (e.target.id !== 'fAffPay
   const r = await DB.affSavePayout({ method: f.method.value, bank: f.bank.value, account: f.account.value, name: f.name.value }); if (r.ok) { affSig = ''; showErr($('#eAffPay'), []); toast('บันทึกข้อมูลรับเงินแล้ว ✔'); } else showErr($('#eAffPay'), r.errors); });
 $('#readAll').onclick = () => DB.markNoticesRead();
 $('#bell').onclick = () => { $('#notices').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-$('#noticeGo').onclick = () => { $('#mNotice').classList.remove('on'); $('#notices').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-$('#mNotice').addEventListener('click', (e) => { if (e.target.closest('[data-noticeclose]') || e.target.id === 'mNotice') $('#mNotice').classList.remove('on'); });
 /* ===== 💬 แจ้งปัญหา / เสนอแนะ — เรื่องของฉัน (ส่งจากโปรแกรม/เว็บ) · ข้อมูลเรียลไทม์ ===== */
 const FBX = DFCommon.FB, fbTagP = (k) => { const x = FBX.status[k] || [k, 'pending']; return '<span class="tag ' + x[1] + '">' + E(x[0]) + '</span>'; };
 const fbAgoP = (t) => { const s = Math.max(0, (Date.now() - new Date(t)) / 1000); return s < 60 ? 'เมื่อสักครู่' : s < 3600 ? Math.floor(s / 60) + ' นาทีที่แล้ว' : s < 86400 ? Math.floor(s / 3600) + ' ชม.ที่แล้ว' : Math.floor(s / 86400) + ' วันที่แล้ว'; };
