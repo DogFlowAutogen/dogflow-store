@@ -11,6 +11,14 @@ if(ok)return;window.__legacy=true;document.addEventListener('DOMContentLoaded',f
 d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">เบราว์เซอร์นี้ไม่รองรับ</h2><p style="line-height:1.8;max-width:520px;margin:0 auto">Internet Explorer และเบราว์เซอร์รุ่นเก่าไม่รองรับระบบชำระเงินและความปลอดภัยของเว็บนี้<br>กรุณาเปิดด้วย <b>Microsoft Edge</b>, <b>Google Chrome</b>, <b>Safari</b> หรือ <b>Firefox</b> รุ่นล่าสุด<br>ใช้ได้ทั้งคอมพิวเตอร์ แท็บเล็ต และโทรศัพท์</p>';document.body.appendChild(d);});})();
 </script>
 <link rel="stylesheet" href="style.css?v=20261118ab">
+<style>
+.kt{width:100%;min-width:0;border-collapse:collapse}.kt th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:600;padding:0 8px 6px}.kt td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle}
+.kt code{font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}.kt-m{font-size:12px;color:var(--mut)}.kt-act{text-align:right;white-space:nowrap}
+@media(max-width:700px){.kt th{display:none}.kt,.kt tbody,.kt tr,.kt td{display:block}.kt tr{border-top:1px solid var(--line);padding:8px 0}.kt td{border:0;padding:3px 0;text-align:left}}
+.dl2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.dl2.one{grid-template-columns:1fr}@media(max-width:640px){.dl2{grid-template-columns:1fr}}
+.dl2-hero{border:2px solid var(--accent);background:var(--accent-soft);border-radius:14px;padding:16px;text-align:center}.dl2-v{font-size:30px;font-weight:800;line-height:1.2}
+.dl2-m{font-size:12.5px;color:var(--mut)}.dl2-go{width:100%;margin:10px 0 8px}.dl2-old{padding:8px 2px;border-bottom:1px dashed var(--line)}.dl2-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+</style>
 </head>
 <body>
 <div id="splash" role="status" aria-live="polite">
@@ -44,8 +52,8 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
     <div class="box" id="trialMeta" hidden></div>   <!-- [2026-11-18] ทดลองใช้ฟรี DogMeta (แยกสิทธิ์จาก DogFlow) -->
     <div class="box"><h3>🔑 License key ของฉัน</h3><p style="color:var(--mut);font-size:14px;margin-top:0">คีย์จะปรากฏที่นี่อัตโนมัติเมื่อแอดมินยืนยันการชำระเงินแล้ว — นำไปใส่ในโปรแกรมเพื่อเปิดใช้งาน</p><div id="keys"></div></div>
     <div class="box" id="downloads"><h3>💿 ดาวน์โหลดโปรแกรม</h3><div id="dlist"></div><div id="dlguide"></div></div>
-    <div class="box" id="helper" hidden></div>   <!-- [2026-11-30] การ์ดแอป Dogflowhelper (helper-card.js) -->
     <div class="box" id="grp" hidden><h3>💬 เข้ากลุ่ม LINE ลูกค้า DogFlow</h3><p style="color:var(--mut);font-size:14px;margin:0 0 10px">สแกน QR Code ด้วยแอป LINE เพื่อเข้ากลุ่ม — สิทธิ์เฉพาะลูกค้าที่ชำระเงินและได้รับ License key แล้ว กรุณาอย่าแชร์ต่อ</p><img id="grpQr" alt="QR Code เข้ากลุ่ม LINE DogFlow" style="width:min(240px,100%);border-radius:12px;background:#fff;display:block"><div class="grpcontact" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e5e0d8);font-size:14px;line-height:1.7;overflow-wrap:anywhere"><h3 style="margin:0 0 6px">💬 สอบถามเพิ่มเติม</h3><div style="margin-top:4px"><b>เฟซบุ๊ก</b> : <a href="https://www.facebook.com/DogFlowAuto" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/DogFlowAuto</a></div><div style="margin-top:4px"><b>เพจเฟซบุ๊ก</b> : <a href="https://www.facebook.com/dogflowautogen" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/dogflowautogen</a></div><div style="margin-top:4px"><b>กลุ่มเฟซบุ๊ก</b> : <a href="https://www.facebook.com/groups/dogflow" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/groups/dogflow</a></div><div style="margin-top:4px"><b>โทร</b> : <a href="tel:0639698507" style="color:inherit;text-decoration:underline">063-969-850-7</a></div></div></div>
+    <div class="box" id="helper" hidden></div>   <!-- [2026-11-30] การ์ดแอป Dogflowhelper (helper-card.js) -->
     <div class="box" id="grpTrial" hidden><h3>💬 เข้ากลุ่ม LINE สมาชิก DogFlow ทดลองใช้ฟรี</h3><p style="color:var(--mut);font-size:14px;margin:0 0 10px">สแกน QR Code ด้วยแอป LINE เพื่อเข้ากลุ่ม — สิทธิ์เฉพาะสมาชิก กรุณาอย่าแชร์ต่อ</p><img id="grpTrialQr" alt="QR Code เข้ากลุ่ม LINE สมาชิกทดลองใช้ฟรี" style="width:min(240px,100%);border-radius:12px;background:#fff;display:block"><div class="grpcontact" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e5e0d8);font-size:14px;line-height:1.7;overflow-wrap:anywhere"><h3 style="margin:0 0 6px">💬 สอบถามเพิ่มเติม</h3><div style="margin-top:4px"><b>เฟซบุ๊ก</b> : <a href="https://www.facebook.com/DogFlowAuto" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/DogFlowAuto</a></div><div style="margin-top:4px"><b>เพจเฟซบุ๊ก</b> : <a href="https://www.facebook.com/dogflowautogen" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/dogflowautogen</a></div><div style="margin-top:4px"><b>กลุ่มเฟซบุ๊ก</b> : <a href="https://www.facebook.com/groups/dogflow" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/groups/dogflow</a></div><div style="margin-top:4px"><b>โทร</b> : <a href="tel:0639698507" style="color:inherit;text-decoration:underline">063-969-850-7</a></div></div></div>
     <div class="box" id="aff" hidden>
       <div class="aff-hd"><h3>🪪 ตัวแทนขายโปรแกรม</h3><span class="aff-pill" id="affPill" hidden></span></div>
@@ -69,6 +77,8 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
   <div class="f full"><label>รายละเอียด <small id="fbCnt" style="color:var(--mut)"></small></label><textarea name="body" rows="6" maxlength="4000" placeholder="เกิดอะไรขึ้น · ทำอะไรก่อนหน้านั้น · คาดหวังให้เป็นอย่างไร"></textarea></div></div>
   <div class="errs" id="eFb"></div><div style="display:flex;gap:8px"><button class="btn" id="fbSend">📨 ส่งเรื่อง</button><button class="btn ghost" type="button" data-fbclose>ยกเลิก</button></div></form></div></div>
 <div class="modal" id="mFbTk"><div class="mbox tk-box" id="fbBox"></div></div>
+<div class="modal" id="mRenew"><div class="mbox" style="width:min(420px,100%)"><h3 id="rnTitle" style="margin:0"></h3><div id="rnSub" style="font-size:12.5px;color:var(--mut);word-break:break-all"></div><div id="rnPacks"></div><button class="btn ghost" type="button" data-rnx style="width:100%;margin-top:10px">ปิด</button></div></div>
+<div class="modal" id="mRel"><div class="mbox" style="width:min(520px,100%)"><h3 id="relTitle" style="margin:0"></h3><div id="relMeta" style="font-size:12.5px;color:var(--mut)"></div><ul id="relNotes" style="padding-left:20px;font-size:14px;max-height:50vh;overflow:auto"></ul><details id="relSha" style="font-size:12px;color:var(--mut)"><summary>SHA-256 (ตรวจไฟล์)</summary><code id="relShaV" style="word-break:break-all;user-select:all"></code></details><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn ghost" type="button" data-relx>ปิด</button><button class="btn gold" type="button" id="relGo">⬇ ดาวน์โหลด</button></div></div></div>
 <div class="modal" id="mNotice"><div class="mbox" style="width:min(480px,100%)"><h3>🔔 มีการแจ้งเตือนใหม่</h3><p style="color:var(--mut);font-size:14px" id="noticePv"></p><div style="display:flex;gap:8px"><button class="btn gold" id="noticeGo" type="button">ไปดูการแจ้งเตือน</button><button class="btn ghost" type="button" data-noticeclose>ปิด</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script src="config.js"></script>
@@ -191,17 +201,57 @@ function keyLife(keys, orders) {
     const it = o && (o.items || []).find((i) => i.id === pid), pk = DB.list('products').find((x) => x.id === pid);
     const days = it && it.lic_days != null ? Number(it.lic_days) : pk ? Number(pk.licenseDays) : NaN;
     const dev = Number(it && it.lic_devices != null ? it.lic_devices : pk && pk.licenseDevices);
-    if (!k.validUntil && days === 0) { out.set(k, '<div style="margin-top:6px"><span class="tag okk">ตลอดชีพ</span></div>'); return; }
+    if (!k.validUntil && days === 0) { out.set(k, { tag: '<span class="tag okk">ตลอดชีพ</span>', when: 'ไม่มีวันหมดอายุ', packs: [], dead: false }); return; }
     const until = k.validUntil ? new Date(k.validUntil).getTime() : days > 0 ? new Date(k.issuedAt).getTime() + days * DAY : NaN;
     if (!until) return;
     const left = Math.ceil((until - Date.now()) / DAY), dead = until <= Date.now();
-    const tag = dead ? '<span class="tag err">หมดอายุ</span>' : left <= 7 ? '<span class="tag warn">ใกล้หมด · เหลือ ' + left + ' วัน</span>' : '<span class="tag okk">ใช้งานได้ · เหลือ ' + left + ' วัน</span>';
-    const packs = DB.canRenewKey && k.keyId && days > 0 ? DB.list('products').filter((x) => x.active !== false && (x.product || 'dogflow') === (k.productId || 'dogflow') && Number(x.licenseDays) > 0 && Number(x.licenseDevices) === dev).sort((a, b) => a.licenseDays - b.licenseDays) : [];
-    const act = packs.map((x) => '<a class="btn sm gold" href="index.html#renew=' + encodeURIComponent(x.id) + '~' + encodeURIComponent(k.keyId) + '">🔄 ต่อ ' + Number(x.licenseDays) + ' วัน · ' + B(DB.price(x)) + '</a>').join('');
-    out.set(k, '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">' + tag + '<span style="font-size:12.5px;color:var(--mut)">' + (dead ? 'หมดเมื่อ ' : 'ใช้ได้ถึง ') + new Date(until).toLocaleDateString('th-TH') + '</span>' + act + '</div>');
+    const tag = dead ? '<span class="tag err">หมดอายุ</span>' : left <= 7 ? '<span class="tag warn">ใกล้หมด · ' + left + ' วัน</span>' : '<span class="tag okk">ใช้งานได้ · ' + left + ' วัน</span>';
+    const packs = DB.canRenewKey && k.keyId && days > 0 ? DB.list('products').filter((x) => x.active !== false && (x.product || 'dogflow') === (k.productId || 'dogflow') && Number(x.licenseDays) > 0 && (x.id === pid || Number(x.licenseDevices) === dev)).sort((a, b) => a.licenseDays - b.licenseDays) : [];
+    out.set(k, { tag, when: (dead ? 'หมดเมื่อ ' : 'ใช้ได้ถึง ') + new Date(until).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }), packs, dead });
   });
   return out;
 }
+/* [2026-12-18 ผู้ใช้เลือกแบบ 3] ตารางคีย์ · ปุ่มต่ออายุเปิดหน้าลอยเลือกแพ็กเกจ */
+let keyRows = new Map();
+function keyRow(k, i, v) {
+  const prog = k.trial ? 'ทดลองใช้ฟรี' : DFCommon.productName(k.productId || 'dogflow');
+  const pack = k.trial ? DFCommon.productName(k.productId) + ' · ' + (k.trialDays || 1) + ' วัน' : String(k.product || '').replace(/^.*?Auto ?Gen\s*/i, '');
+  const late = k.trial && new Date(k.expiresAt) < new Date();
+  const status = k.revoked ? '<span class="tag err">ถูกระงับ</span>' : k.trial ? (late ? '<span class="tag err">เลยกำหนดเริ่มใช้</span>' : '<span class="tag okk">คีย์ทดลอง</span><div class="kt-m">ต้องเริ่มใช้ภายใน ' + new Date(k.expiresAt).toLocaleDateString('th-TH') + ' · ซื้อแพ็กเกจแล้วคีย์นี้จะถูกอัปเกรด</div>') : v ? v.tag + '<div class="kt-m">' + v.when + '</div>' : '—';
+  const act = k.revoked ? '' : late ? '<a class="btn sm gold" href="index.html#shop">🛒 ซื้อแพ็กเกจ</a>' : v && v.packs.length ? '<button class="btn sm ' + (v.dead ? 'gold' : 'ghost') + '" type="button" data-krenew="' + i + '">🔄 ต่ออายุ</button>' : '';
+  return '<tr><td><b>' + E(prog) + '</b><div class="kt-m">' + E(pack) + (k.orderId ? ' · ' + E(k.orderId) : '') + '</div></td><td><code>' + E(k.key) + '</code> ' + (k.revoked ? '' : '<button class="btn sm ghost" type="button" data-copy="' + E(k.key) + '" title="คัดลอกคีย์">📋</button>') + '</td><td>' + status + '</td><td class="kt-act">' + act + '</td></tr>';
+}
+document.addEventListener('click', (e) => {
+  const box = $('#mRenew'), b = e.target.closest('[data-krenew]');
+  if (b) {
+    const row = keyRows.get(b.dataset.krenew); if (!row) return;
+    $('#rnTitle').textContent = '🔄 ต่ออายุ ' + DFCommon.productName(row.k.productId || 'dogflow');
+    $('#rnSub').textContent = row.k.key + ' · ' + row.v.when;
+    $('#rnPacks').innerHTML = row.v.packs.map((x) => '<a class="btn gold" style="display:block;text-align:center;margin-top:8px" href="index.html#renew=' + encodeURIComponent(x.id) + '~' + encodeURIComponent(row.k.keyId) + '">ต่อ ' + Number(x.licenseDays) + ' วัน · ' + B(DB.price(x)) + '</a>').join('');
+    box.classList.add('on'); return;
+  }
+  if (box && (e.target === box || e.target.closest('[data-rnx]'))) box.classList.remove('on');
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#mRenew').classList.remove('on'); });
+/* [2026-12-18] หน้าลอยรายละเอียดรุ่น */
+let dlRel = [];
+const dlDay = (r) => (r.createdAt ? E(new Date(r.createdAt).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' })) : '');
+const dlMeta = (r) => [dlDay(r), r.sizeBytes ? (r.sizeBytes / 1048576).toFixed(1) + ' MB' : '', E({ windows: 'Windows', mac: 'macOS', linux: 'Linux' }[r.platform] || '')].filter(Boolean).join(' · ');
+document.addEventListener('click', (e) => {
+  const box = $('#mRel'), open = e.target.closest('[data-rel]');
+  if (open) {
+    const r = dlRel.flatMap((g) => g.list).find((x) => String(x.id) === open.dataset.rel); if (!r) return;
+    $('#relTitle').textContent = '🐶 ' + DFCommon.productName(r.product) + ' v' + r.version;
+    $('#relMeta').innerHTML = (r.createdAt ? 'เผยแพร่ ' + E(DFCommon.thaiDateTime(r.createdAt)) + ' · ' : '') + dlMeta(r);
+    $('#relNotes').innerHTML = String(r.notes || '').split(/\n| · /).map((x) => x.trim()).filter(Boolean).map((x) => '<li>' + E(x) + '</li>').join('') || '<li>ไม่มีรายละเอียด</li>';
+    $('#relSha').hidden = !r.sha256; $('#relShaV').textContent = r.sha256 || '';
+    $('#relGo').dataset.id = r.id; box.classList.add('on'); return;
+  }
+  const go = e.target.closest('#relGo');   // กดแทนปุ่มในการ์ด → แถบความคืบหน้าขึ้นที่การ์ดของรุ่นนั้น
+  if (go) { box.classList.remove('on'); const b = [...document.querySelectorAll('#dlist [data-dl]')].find((x) => x.dataset.dl === go.dataset.id); if (b) { b.scrollIntoView({ block: 'center' }); b.click(); } return; }
+  if (box && (e.target === box || e.target.closest('[data-relx]'))) box.classList.remove('on');
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#mRel').classList.remove('on'); });
 function render() {
   const m = DB.me(); $('#guest').hidden = !!m; $('#app').hidden = !m; $('#out').hidden = !m; if (!m) return;
   const orders = DB.list('orders').filter((o) => o.memberId === m.id), keys = orders.flatMap((o) => (o.licenseKeys || []).filter((k) => !k.renewed).map((k) => Object.assign({ orderId: o.id }, k)))
@@ -220,18 +270,23 @@ function render() {
     let nt = $('#phoneLockNote'); if (lock && !nt) { nt = document.createElement('div'); nt.id = 'phoneLockNote'; nt.style.cssText = 'font-size:11.5px;color:var(--mut);margin-top:4px'; nt.textContent = '🔒 เบอร์โทรแก้เองไม่ได้ (ล็อกตั้งแต่สมัคร เหมือนอีเมล) — ติดต่อทีมงานหากเบอร์เดิมใช้ไม่ได้'; f.phone.parentNode.appendChild(nt); } else if (!lock && nt) nt.remove(); } $('#emUpd').checked = m.emailUpdates !== false;
   if (lastKeys >= 0 && keys.length > lastKeys) toast('🎉 มี License key ใหม่เข้าโปรไฟล์ของคุณแล้ว'); lastKeys = keys.length;
   const life = keyLife(keys, orders);   // [2026-12-18] วันหมดอายุ + ปุ่มต่ออายุ (ระยะ 1)
-  $('#keys').innerHTML = keys.map((k) => `<div class="key"><div style="flex:1"><div style="font-size:13px;color:var(--mut)">${E(k.product)} · ${k.trial ? 'ทดลอง ' + (k.trialDays || 1) + ' วัน · เริ่มนับเมื่อเปิดใช้ในโปรแกรมครั้งแรก · ต้องเริ่มใช้ภายใน ' + new Date(k.expiresAt).toLocaleDateString('th-TH') : 'ออเดอร์ ' + E(k.orderId)} · ออกเมื่อ ${new Date(k.issuedAt).toLocaleString('th-TH')}</div><code>${E(k.key)}</code>${life.get(k) || ''}${k.trial && !k.revoked ? '<div style="font-size:12.5px;color:var(--mut);margin-top:4px">ซื้อแพ็กเกจแล้วคีย์นี้จะถูกอัปเกรดให้ — ใช้คีย์เดิมต่อได้ ไม่ต้องใส่คีย์ใหม่</div>' : ''}</div>${k.revoked ? '<span class="tag err">ถูกระงับ</span>' : k.trial && new Date(k.expiresAt) < new Date() ? '<span class="tag err">เลยกำหนดเริ่มใช้</span> <a class="btn sm gold" href="index.html#shop">🛒 ซื้อแพ็กเกจ</a>' : `<button class="btn sm" data-copy="${E(k.key)}">📋 คัดลอก</button>`}</div>`).join('')
-    || '<p style="color:var(--mut)">ยังไม่มีคีย์ — เมื่อชำระเงินและแอดมินตรวจสลิปผ่านแล้ว คีย์จะขึ้นที่นี่</p>';
+  keyRows = new Map(keys.map((k, i) => [String(i), { k, v: life.get(k) }]));
+  $('#keys').innerHTML = keys.length ? '<table class="kt"><tr><th>โปรแกรม</th><th>License key</th><th>สถานะ</th><th></th></tr>' + keys.map((k, i) => keyRow(k, i, life.get(k))).join('') + '</table>'
+    : '<p style="color:var(--mut)">ยังไม่มีคีย์ — เมื่อชำระเงินและแอดมินตรวจสลิปผ่านแล้ว คีย์จะขึ้นที่นี่</p>';
   const rel = DB.list('releases').filter((r) => r.active && /\.exe$/i.test(r.fileName || '')).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)), can = !!(DB.canDownload && DB.canDownload()) && rel.length > 0;
   const PL = { windows: 'Windows', mac: 'macOS', linux: 'Linux', other: 'อื่น ๆ' };
   // [2026-11-18] จัดรายการดาวน์โหลดตามโปรแกรม (DogFlow/DogMeta) — แต่ละโปรแกรมแสดง 3 รุ่นล่าสุด · เห็นเฉพาะโปรแกรมที่มี License (RLS)
   const dlGroups = (L) => { const m = new Map(); L.forEach((r) => { const k = r.product || 'dogflow'; if (!m.has(k)) m.set(k, []); m.get(k).push(r); }); return [...m].map(([k, list]) => ({ k, list: list.slice(0, 3), multi: m.size > 1 })); };
-  $('#dlist').innerHTML = can ? dlGroups(rel).map((g) => (g.multi ? `<h4 style="margin:14px 0 6px">🐶 ${E(DFCommon.productName(g.k))}</h4>` : '') + g.list.map((r, i) =>   /* [2026-10-28] แสดงแค่ 3 เวอร์ชันล่าสุด */ `<div class="rel ${i === 0 ? 'latest' : ''}"><div class="row"><b>${E(r.title || DFCommon.productName(r.product) + ' Auto Gen')}</b><span class="tag ${i === 0 ? 'okk' : 'paid'}">v${E(r.version)}${i === 0 ? ' · ล่าสุด' : ''}</span></div>
-      <div style="color:var(--mut);font-size:13px">${E(PL[r.platform] || r.platform)}${r.createdAt ? ' · เผยแพร่ ' + E(DFCommon.thaiDateTime(r.createdAt)) : ''}${r.mandatory ? ' · <b style="color:var(--gold)">แนะนำให้อัปเดตทันที</b>' : ''}${r.sizeBytes ? ' · ' + (r.sizeBytes / 1048576).toFixed(1) + ' MB' : ''}</div>
-      ${r.notes ? `<div style="white-space:pre-line;margin:8px 0;font-size:14px">${E(r.notes)}</div>` : ''}
-      ${r.sha256 ? `<div style="color:var(--mut);font-size:12px;margin:6px 0">SHA-256: <code style="word-break:break-all;user-select:all">${E(r.sha256)}</code></div>` : ''}
-      <button class="btn ${i === 0 ? 'gold' : 'ghost'} sm" data-dl="${E(r.id)}">⬇ ดาวน์โหลด</button>
-      <div data-dlst="${E(r.id)}" style="font-size:12.5px;color:var(--mut);margin-top:6px"></div></div>`).join('')).join('')
+  /* [2026-12-18 ผู้ใช้เลือกแบบ 2] DogMeta ซ้าย · DogFlow ขวา · รุ่นล่าสุดเป็นการ์ดใหญ่ · รายละเอียดเปิดเป็นหน้าลอย */
+  dlRel = can ? dlGroups(rel).sort((x, y) => (x.k === 'dogmeta' ? -1 : y.k === 'dogmeta' ? 1 : 0)) : [];
+  $('#dlist').innerHTML = can ? '<div class="dl2' + (dlRel.length > 1 ? '' : ' one') + '">' + dlRel.map((g) => {
+    const r = g.list[0], st = (x) => '<div data-dlst="' + E(x.id) + '" style="font-size:12.5px;color:var(--mut);margin-top:6px"></div>';
+    return '<div class="dl2-col"><div class="dl2-hero"><b>🐶 ' + E(DFCommon.productName(g.k)) + '</b><div class="dl2-v">v' + E(r.version) + '</div><div class="dl2-m">' + dlMeta(r) + '</div>'
+      + (r.mandatory ? '<div class="dl2-m" style="color:var(--gold);font-weight:700">แนะนำให้อัปเดตทันที</div>' : '')
+      + '<button class="btn gold dl2-go" data-dl="' + E(r.id) + '">⬇ ดาวน์โหลดรุ่นล่าสุด</button><button class="btn ghost sm" data-rel="' + E(r.id) + '">📄 มีอะไรใหม่</button>' + st(r) + '</div>'
+      + g.list.slice(1).map((o) => '<div class="dl2-old"><div class="dl2-row"><span>v' + E(o.version) + ' <span class="dl2-m">' + dlDay(o) + '</span></span><span><button class="btn ghost sm" data-rel="' + E(o.id) + '">ดู</button> <button class="btn ghost sm" data-dl="' + E(o.id) + '" title="ดาวน์โหลด v' + E(o.version) + '">⬇</button></span></div>' + st(o) + '</div>').join('')
+      + '</div>';
+  }).join('') + '</div>'
     : keys.length ? '<p style="color:var(--mut)">ยังไม่มีไฟล์ให้ดาวน์โหลดในตอนนี้ (หรือสิทธิ์/อายุคีย์หมดแล้ว) — หากมีปัญหาติดต่อแอดมิน</p>' : '<p style="color:var(--mut)">ดาวน์โหลดได้เมื่อมี License ที่ใช้งานได้ — <a href="index.html#shop" style="color:var(--cyan)">เลือกซื้อแพ็กเกจ</a></p>';
   const guide = DB.settings().installGuide; $('#dlguide').innerHTML = can && guide ? `<details open style="margin-top:10px"><summary>📖 วิธีติดตั้งและเริ่มใช้งาน</summary><div style="white-space:pre-line;color:var(--mut);font-size:14px;margin-top:6px">${E(guide)}</div></details>` : '';
   paintAff(); paintFb();
