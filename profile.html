@@ -12,6 +12,9 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
 </script>
 <link rel="stylesheet" href="style.css?v=20261118ab">
 <style>
+.tbar{flex:1;display:flex;justify-content:center;min-width:0}.tbar[hidden]{display:none}.rib{display:flex;gap:10px;align-items:center;max-width:100%;border-radius:12px;padding:5px 6px 5px 12px;font-size:13px;line-height:1.35;background:var(--ok-soft);border:1px solid var(--line)}.rib.n{background:var(--accent-soft)}.rib .btn{white-space:nowrap}
+.rib-t{white-space:nowrap}.nav .tbar:not([hidden]) ~ .grow{display:none}
+@media(max-width:1100px){.rib-t{white-space:normal}.nav .wrap{flex-wrap:wrap}.tbar{order:9;flex-basis:100%;padding-bottom:6px}.rib{width:100%;justify-content:space-between}}
 .kt{width:100%;min-width:0;border-collapse:collapse}.kt th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:600;padding:0 8px 6px}.kt td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle}
 .kt code{font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}.kt-m{font-size:12px;color:var(--mut)}.kt-act{text-align:right;white-space:nowrap}
 @media(max-width:700px){.kt th{display:none}.kt,.kt tbody,.kt tr,.kt td{display:block}.kt tr{border-top:1px solid var(--line);padding:8px 0}.kt td{border:0;padding:3px 0;text-align:left}}
@@ -33,7 +36,7 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
 </div>
 <noscript><style>#splash{display:none}</style></noscript>
 <style>/* การ์ดทดลองใช้ฟรี */.trial{border:1px solid var(--line,#2a3342);border-radius:14px;padding:14px 16px}.trial h3{margin:0 0 6px}.trial.ok{border-color:var(--gold)}.trial.wait{border-color:#3b82f6}.trial.warn{border-color:#a16207}.trial.err{border-color:var(--err)}.trial-t{font-weight:600;margin-bottom:6px}.trial p{margin:6px 0;font-size:14px;color:var(--mut)}.trial-c{display:flex;gap:8px;font-size:13.5px;margin-top:8px;align-items:flex-start}.trial-c input{width:auto;margin-top:3px}.trial-s{margin:6px 0 6px 18px;padding:0;font-size:14px}.trial-a{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}</style>
-<header class="nav"><div class="wrap"><a class="logo" href="index.html"><span class="lm"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.5" cy="9.5" rx="2" ry="2.7"/><ellipse cx="11" cy="5.8" rx="2" ry="2.7"/><ellipse cx="16.5" cy="6.2" rx="2" ry="2.7"/><ellipse cx="20" cy="11" rx="1.8" ry="2.4"/><path d="M12.3 11.2c-3 0-6 3.6-6 6.3 0 1.9 1.5 2.9 3.2 2.9 1.2 0 1.8-.5 2.8-.5s1.6.5 2.8.5c1.7 0 3.2-1 3.2-2.9 0-2.7-3-6.3-6-6.3z"/></svg></span><span class="lg"><b>DogFlow</b><small>Auto Gen</small></span></a><div class="grow"></div><button class="btn ghost sm" id="bell" type="button" style="position:relative" title="การแจ้งเตือน">🔔<span class="tag err" id="bellUn" hidden style="position:absolute;top:-8px;right:-8px;padding:1px 5px;font-size:11px"></span></button><a class="btn ghost sm" href="#aff">🪪 ตัวแทนขาย</a><a class="btn ghost sm" href="index.html">← กลับหน้าร้าน</a><button class="btn ghost sm" id="out">🚪 ออกจากระบบ</button></div></header>
+<header class="nav"><div class="wrap"><a class="logo" href="index.html"><span class="lm"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.5" cy="9.5" rx="2" ry="2.7"/><ellipse cx="11" cy="5.8" rx="2" ry="2.7"/><ellipse cx="16.5" cy="6.2" rx="2" ry="2.7"/><ellipse cx="20" cy="11" rx="1.8" ry="2.4"/><path d="M12.3 11.2c-3 0-6 3.6-6 6.3 0 1.9 1.5 2.9 3.2 2.9 1.2 0 1.8-.5 2.8-.5s1.6.5 2.8.5c1.7 0 3.2-1 3.2-2.9 0-2.7-3-6.3-6-6.3z"/></svg></span><span class="lg"><b>DogFlow</b><small>Auto Gen</small></span></a><div id="tbar" class="tbar" hidden></div><div class="grow"></div><button class="btn ghost sm" id="bell" type="button" style="position:relative" title="การแจ้งเตือน">🔔<span class="tag err" id="bellUn" hidden style="position:absolute;top:-8px;right:-8px;padding:1px 5px;font-size:11px"></span></button><a class="btn ghost sm" href="#aff">🪪 ตัวแทนขาย</a><a class="btn ghost sm" href="index.html">← กลับหน้าร้าน</a><button class="btn ghost sm" id="out">🚪 ออกจากระบบ</button></div></header>
 
 <div class="wrap" id="guest" hidden><div class="box" style="margin-top:30px;text-align:center"><h3>🔐 กรุณาเข้าสู่ระบบ</h3><p style="color:var(--mut)">เข้าสู่ระบบจากหน้าร้านก่อน แล้วกลับมาที่หน้านี้</p><a class="btn" href="index.html">ไปหน้าร้าน</a></div></div>
 
@@ -48,8 +51,6 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
     <div class="box"><h3>🗑️ ลบบัญชี</h3><p style="color:var(--mut);font-size:13px">ลบได้เฉพาะบัญชีที่ยังไม่มีออเดอร์ (เพื่อรักษาประวัติการชำระเงินและคีย์)</p><button class="btn danger sm" id="del">ลบบัญชีของฉัน</button></div>
   </aside>
   <main>
-    <div class="box" id="trial" hidden></div>
-    <div class="box" id="trialMeta" hidden></div>   <!-- [2026-11-18] ทดลองใช้ฟรี DogMeta (แยกสิทธิ์จาก DogFlow) -->
     <div class="box"><h3>🔑 License key ของฉัน</h3><p style="color:var(--mut);font-size:14px;margin-top:0">คีย์จะปรากฏที่นี่อัตโนมัติเมื่อแอดมินยืนยันการชำระเงินแล้ว — นำไปใส่ในโปรแกรมเพื่อเปิดใช้งาน</p><div id="keys"></div></div>
     <div class="box" id="downloads"><h3>💿 ดาวน์โหลดโปรแกรม</h3><div id="dlist"></div><div id="dlguide"></div></div>
     <div class="box" id="grp" hidden><h3>💬 เข้ากลุ่ม LINE ลูกค้า DogFlow</h3><p style="color:var(--mut);font-size:14px;margin:0 0 10px">สแกน QR Code ด้วยแอป LINE เพื่อเข้ากลุ่ม — สิทธิ์เฉพาะลูกค้าที่ชำระเงินและได้รับ License key แล้ว กรุณาอย่าแชร์ต่อ</p><img id="grpQr" alt="QR Code เข้ากลุ่ม LINE DogFlow" style="width:min(240px,100%);border-radius:12px;background:#fff;display:block"><div class="grpcontact" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e5e0d8);font-size:14px;line-height:1.7;overflow-wrap:anywhere"><h3 style="margin:0 0 6px">💬 สอบถามเพิ่มเติม</h3><div style="margin-top:4px"><b>เฟซบุ๊ก</b> : <a href="https://www.facebook.com/DogFlowAuto" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/DogFlowAuto</a></div><div style="margin-top:4px"><b>เพจเฟซบุ๊ก</b> : <a href="https://www.facebook.com/dogflowautogen" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/dogflowautogen</a></div><div style="margin-top:4px"><b>กลุ่มเฟซบุ๊ก</b> : <a href="https://www.facebook.com/groups/dogflow" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">https://www.facebook.com/groups/dogflow</a></div><div style="margin-top:4px"><b>โทร</b> : <a href="tel:0639698507" style="color:inherit;text-decoration:underline">063-969-850-7</a></div></div></div>
@@ -77,6 +78,7 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
   <div class="f full"><label>รายละเอียด <small id="fbCnt" style="color:var(--mut)"></small></label><textarea name="body" rows="6" maxlength="4000" placeholder="เกิดอะไรขึ้น · ทำอะไรก่อนหน้านั้น · คาดหวังให้เป็นอย่างไร"></textarea></div></div>
   <div class="errs" id="eFb"></div><div style="display:flex;gap:8px"><button class="btn" id="fbSend">📨 ส่งเรื่อง</button><button class="btn ghost" type="button" data-fbclose>ยกเลิก</button></div></form></div></div>
 <div class="modal" id="mFbTk"><div class="mbox tk-box" id="fbBox"></div></div>
+<div class="modal" id="mTrial"><div class="mbox" style="width:min(640px,100%);max-height:90vh;overflow:auto"><div id="trial" hidden></div><div id="trialMeta" hidden style="margin-top:12px"></div><button class="btn ghost" type="button" data-trx style="width:100%;margin-top:12px">ปิด</button></div></div>
 <div class="modal" id="mRenew"><div class="mbox" style="width:min(420px,100%)"><h3 id="rnTitle" style="margin:0"></h3><div id="rnSub" style="font-size:12.5px;color:var(--mut);word-break:break-all"></div><div id="rnPacks"></div><button class="btn ghost" type="button" data-rnx style="width:100%;margin-top:10px">ปิด</button></div></div>
 <div class="modal" id="mRel"><div class="mbox" style="width:min(520px,100%)"><h3 id="relTitle" style="margin:0"></h3><div id="relMeta" style="font-size:12.5px;color:var(--mut)"></div><ul id="relNotes" style="padding-left:20px;font-size:14px;max-height:50vh;overflow:auto"></ul><details id="relSha" style="font-size:12px;color:var(--mut)"><summary>SHA-256 (ตรวจไฟล์)</summary><code id="relShaV" style="word-break:break-all;user-select:all"></code></details><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn ghost" type="button" data-relx>ปิด</button><button class="btn gold" type="button" id="relGo">⬇ ดาวน์โหลด</button></div></div></div>
 <div class="modal" id="mNotice"><div class="mbox" style="width:min(480px,100%)"><h3>🔔 มีการแจ้งเตือนใหม่</h3><p style="color:var(--mut);font-size:14px" id="noticePv"></p><div style="display:flex;gap:8px"><button class="btn gold" id="noticeGo" type="button">ไปดูการแจ้งเตือน</button><button class="btn ghost" type="button" data-noticeclose>ปิด</button></div></div></div>
@@ -119,7 +121,27 @@ async function paintTrialGroup(paid) {
 }
 // การ์ดทดลองใช้ฟรี: วาดใหม่เฉพาะเมื่อสถานะเปลี่ยน (กัน db:change ล้างช่องที่กำลังพิมพ์/ติ๊กอยู่)
 let trialSig = '', trialBusy = false, lineV = null, linePoll = 0, lineTick = null;   // lineV = { code, url, error } ระหว่างยืนยัน LINE
-function paintTrial() { if (trialSig === '') trialMetaSig = ''; paintTrialMain(); paintTrialMeta(); }
+function paintTrial() { if (trialSig === '') trialMetaSig = ''; paintTrialMain(); paintTrialMeta(); paintTrialBar(); }
+/* [2026-12-18 ผู้ใช้เลือกแบบ 4] สถานะทดลองใช้ฟรีเป็นแถบข้อความบนแถบหัว · รายละเอียด/ขั้นตอนทั้งหมดอยู่ในหน้าลอย #mTrial */
+const TRIAL_LABEL = { customer: 'คุณเป็นลูกค้าแล้ว', eligible: 'ทดลองใช้ฟรีได้', pending: 'ส่งคำขอทดลองแล้ว รออนุมัติ', issued: 'ได้รับคีย์ทดลองแล้ว', lapsed: 'คีย์ทดลองเลยกำหนด', rejected: 'คำขอทดลองไม่ผ่าน', used: 'ใช้สิทธิ์ทดลองแล้ว' };
+function paintTrialBar() {
+  const bar = $('#tbar'), list = [['DogFlow', 'trial', 'dogflow'], ['DogMeta', 'trialMeta', 'dogmeta']].filter(([, id]) => !$('#' + id).hidden)
+    .map(([name, , pr]) => { const s = DB.trialStatus(pr) || {}; return { name, s, label: s.state === 'blocked' ? (s.reason === 'line_unverified' ? 'ยืนยัน LINE เพื่อทดลองฟรี' : 'ยังขอทดลองไม่ได้') : TRIAL_LABEL[s.state] || 'ทดลองใช้ฟรี' }; });
+  bar.hidden = !list.length; if (bar.hidden) return;
+  const same = list.every((x) => x.label === list[0].label);
+  const act = list.some((x) => x.s.state === 'eligible') ? 'ขอทดลอง' : list.some((x) => x.s.reason === 'line_unverified') ? 'ยืนยัน LINE' : 'รายละเอียด';
+  const good = list.every((x) => x.s.state === 'customer' || x.s.state === 'issued');
+  const text = same ? '<b>' + E(list[0].label) + '</b> · ' + list.map((x) => x.name).join(' และ ') : list.map((x) => x.name + ': <b>' + E(x.label) + '</b>').join(' · ');
+  const html = '<div class="rib' + (good ? '' : ' n') + '"><span class="rib-t">' + (good ? '✅ ' : '🎁 ') + text + '</span><button type="button" class="btn sm ' + (act === 'รายละเอียด' ? 'ghost' : 'gold') + '" data-tropen>' + act + '</button></div>';
+  if (bar.innerHTML !== html) bar.innerHTML = html;
+}
+const openTrial = () => $('#mTrial').classList.add('on');
+document.addEventListener('click', (e) => {
+  const box = $('#mTrial');
+  if (e.target.closest('[data-tropen], #affGoLine')) { e.preventDefault(); openTrial(); return; }
+  if (e.target === box || e.target.closest('[data-trx]') || e.target.closest('#mTrial [data-focus-prof]')) box.classList.remove('on');
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#mTrial').classList.remove('on'); });
 let trialMetaSig = '';
 // [2026-11-18] การ์ดทดลองใช้ฟรีของ DogMeta — ใช้ตัวเรนเดอร์เดียวกับ DogFlow (id ของปุ่ม/ช่องเติมคำว่า Meta) · แสดงเมื่อมีแพ็กเกจ DogMeta เปิดขายและมีผลสถานะจากเซิร์ฟเวอร์
 function paintTrialMeta() {
@@ -483,7 +505,7 @@ $('#fPw').onsubmit = async (e) => { e.preventDefault(); const f = e.target, r = 
 $('#out').onclick = async () => { await DB.logout(); location.href = 'index.html'; };
 $('#del').onclick = async () => { if (!confirm('ลบบัญชีถาวร?')) return; const r = await DB.deleteMyAccount(); r.ok ? (location.href = 'index.html') : alert(r.errors.join('\n')); };
 window.addEventListener('db:change', render); // แอดมินอนุมัติ → (Supabase Realtime / localStorage event) → คีย์เด้งเข้าอัตโนมัติ
-DB.init().then(render).then(() => { if (location.hash === '#aff' || location.hash === '#trial') setTimeout(() => $(location.hash).scrollIntoView({ behavior: 'smooth' }), 150); }).then(DFCommon.hideSplash).catch((e) => { DFCommon.hideSplash(); document.body.insertAdjacentHTML('afterbegin', '<div style="background:#7f1d1d;color:#fff;padding:14px;text-align:center">เชื่อมต่อฐานข้อมูลไม่สำเร็จ — กรุณารีเฟรช</div>'); console.error(e); });
+DB.init().then(render).then(() => { if (location.hash === '#trial') openTrial(); else if (location.hash === '#aff') setTimeout(() => $(location.hash).scrollIntoView({ behavior: 'smooth' }), 150); }).then(DFCommon.hideSplash).catch((e) => { DFCommon.hideSplash(); document.body.insertAdjacentHTML('afterbegin', '<div style="background:#7f1d1d;color:#fff;padding:14px;text-align:center">เชื่อมต่อฐานข้อมูลไม่สำเร็จ — กรุณารีเฟรช</div>'); console.error(e); });
 </script>
 <script src="site-track.js?v=20261031a" data-page="profile"></script>
 </body>
