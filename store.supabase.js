@@ -66,7 +66,7 @@
 
   const mapPay = (p) => p && ({ id: p.id, ref: p.ref, amount: Number(p.amount), paidAt: p.paid_at, slipPath: p.slip_path, flags: p.flags || [], reviewNote: p.review_note, submittedAt: p.submitted_at, verifiedAt: p.verified_at });
   const mapOrder = (r, pays, keys) => ({ id: r.id, memberId: r.member_id, items: r.items, subtotal: r.subtotal, discount: r.discount, coupon: r.coupon, total: r.total, status: r.status, keyStatus: r.key_status, customer: r.customer, note: r.note, createdAt: r.created_at,
-    payment: mapPay((pays[r.id] || [])[0]), licenseKeys: (keys[r.id] || []).map((k) => ({ slot: k.slot, product: k.product_name, key: k.key, issuedAt: k.issued_at, revoked: !!k.revoked_at, revokeReason: k.revoke_reason || '', validUntil: k.valid_until || '', renewed: !!k.renewed, productId: k.product || 'dogflow' })) });
+    payment: mapPay((pays[r.id] || [])[0]), licenseKeys: (keys[r.id] || []).map((k) => ({ keyId: k.id, slot: k.slot, product: k.product_name, key: k.key, issuedAt: k.issued_at, revoked: !!k.revoked_at, revokeReason: k.revoke_reason || '', validUntil: k.valid_until || '', renewed: !!k.renewed, productId: k.product || 'dogflow' })) });
   const groupBy = (rows, f) => rows.reduce((m, r) => ((m[r[f]] = m[r[f]] || []).push(r), m), {});
 
   /* ---------- แปลข้อความผิดพลาด ---------- */
@@ -405,9 +405,12 @@
     async placeOrder(cart, customer, couponCode) {
       const { data, error } = await sb.rpc('place_order', { p_items: cart.map((l) => ({ id: l.id, qty: l.qty })), p_coupon: couponCode || '' });
       if (error) return fail(error);
+      let renewError = '';   // [2026-12-18] ผูกออเดอร์กับคีย์ที่ลูกค้ากดต่ออายุ
+      for (const l of cart.filter((x) => x.renewKey)) { const r = await sb.rpc('set_order_renew', { p_order: data.id, p_item: l.id, p_key: l.renewKey }); if (r.error) renewError = tr(r.error); }
       await Promise.all([loadPublic(), loadDynamic()]); emit(); DB.notify('order', data.id);
-      return { ok: true, order: DB.find('orders', data.id) };
+      return { ok: true, order: DB.find('orders', data.id), renewError };
     },
+    canRenewKey: true,
     async submitSlip(orderId, slip) {
       if (!slip.image) return { ok: false, errors: ['แนบรูปสลิป'] };
       if (!/^[A-Za-z0-9]{8,30}$/.test(slip.ref || '')) return { ok: false, errors: ['เลขอ้างอิงสลิป 8-30 ตัวอักษร/ตัวเลข'] };

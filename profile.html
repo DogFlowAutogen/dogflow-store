@@ -76,7 +76,7 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
 <script src="vendor/supabase.js"></script>
 <script src="store.common.js?v=20261118q"></script>
 <script src="store.local.js?v=20261128a"></script>
-<script src="store.supabase.js?v=20261201vv"></script>
+<script src="store.supabase.js?v=20261218renew"></script>
 <script src="avatar.js"></script>
 <script src="vendor/qrcode.js?v=20261028a"></script>
 <script src="trial-text.js?v=20261125t"></script>
@@ -182,33 +182,23 @@ document.addEventListener('click', async (e) => {
   if (e.target.closest('#trialCancel')) { if (!confirm('ยกเลิกคำขอทดลองใช้ฟรี?')) return; const r = await trialDo(() => DB.cancelTrialRequest()); toast(r.ok ? 'ยกเลิกคำขอแล้ว' : r.errors.join(' ')); }
 });
 /* [2026-12-18] สถานะอายุคีย์: วันหมด = valid_until (ต่อแล้ว) หรือ วันออก + จำนวนวันของแพ็กเกจ · 0 วัน = ตลอดชีพ · ไม่ทราบ = ไม่แสดง
-   เกณฑ์ปุ่มต้องตรงกับ issue-keys: แพ็กเกจเดิม หมดแล้วหรือเหลือไม่เกิน 30 วัน และระบบต่อ "ดอกที่หมดก่อน" */
-const RENEW_DAYS = 30;
+   ปุ่มต่ออายุ: ต่อดอกนั้นได้ทุกเมื่อ ด้วยแพ็กเกจโปรแกรมเดียวกันที่จำนวนเครื่องเท่ากัน (เกณฑ์ตรงกับ set_order_renew / issue-keys) */
 function keyLife(keys, orders) {
-  const out = new Map(), DAY = 86400000, info = [];
+  const out = new Map(), DAY = 86400000;
   keys.forEach((k) => {
     if (k.trial || k.revoked) return;
     const pid = String(k.slot || '').split('#')[0], o = orders.find((x) => x.id === k.orderId);
-    const it = o && (o.items || []).find((i) => i.id === pid), p = DB.list('products').find((x) => x.id === pid);
-    const days = it && it.lic_days != null ? Number(it.lic_days) : p ? Number(p.licenseDays) : NaN;
+    const it = o && (o.items || []).find((i) => i.id === pid), pk = DB.list('products').find((x) => x.id === pid);
+    const days = it && it.lic_days != null ? Number(it.lic_days) : pk ? Number(pk.licenseDays) : NaN;
+    const dev = Number(it && it.lic_devices != null ? it.lic_devices : pk && pk.licenseDevices);
     if (!k.validUntil && days === 0) { out.set(k, '<div style="margin-top:6px"><span class="tag okk">ตลอดชีพ</span></div>'); return; }
     const until = k.validUntil ? new Date(k.validUntil).getTime() : days > 0 ? new Date(k.issuedAt).getTime() + days * DAY : NaN;
-    if (until) info.push({ k, pid, p, until, group: pid + '|' + (k.productId || 'dogflow') });
-  });
-  info.sort((a, b) => a.until - b.until);
-  const taken = new Set();
-  info.forEach(({ k, pid, p, until, group }) => {
-    const left = Math.ceil((until - Date.now()) / DAY), dead = until <= Date.now(), near = !dead && left <= Math.min(RENEW_DAYS, 7);
-    const tag = dead ? '<span class="tag err">หมดอายุ</span>' : near ? '<span class="tag warn">ใกล้หมด · เหลือ ' + left + ' วัน</span>' : '<span class="tag okk">ใช้งานได้ · เหลือ ' + left + ' วัน</span>';
-    let act = '', note = '';
-    if (!dead && left > RENEW_DAYS) note = 'ต่ออายุได้เมื่อเหลือไม่เกิน ' + RENEW_DAYS + ' วัน';
-    else if (taken.has(group)) note = 'ระบบจะต่อคีย์ที่หมดอายุก่อน — ดอกนี้ต่อได้หลังดอกนั้น';
-    else {
-      taken.add(group);
-      if (p && p.active !== false) act = '<a class="btn sm gold" href="index.html#renew=' + encodeURIComponent(pid) + '">🔄 ต่ออายุ</a>';
-      else note = 'แพ็กเกจเดิมปิดจำหน่ายแล้ว — ทักแอดมินเพื่อต่ออายุ';
-    }
-    out.set(k, '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">' + tag + '<span style="font-size:12.5px;color:var(--mut)">' + (dead ? 'หมดเมื่อ ' : 'ใช้ได้ถึง ') + new Date(until).toLocaleDateString('th-TH') + (note ? ' · ' + note : '') + '</span>' + act + '</div>');
+    if (!until) return;
+    const left = Math.ceil((until - Date.now()) / DAY), dead = until <= Date.now();
+    const tag = dead ? '<span class="tag err">หมดอายุ</span>' : left <= 7 ? '<span class="tag warn">ใกล้หมด · เหลือ ' + left + ' วัน</span>' : '<span class="tag okk">ใช้งานได้ · เหลือ ' + left + ' วัน</span>';
+    const packs = DB.canRenewKey && k.keyId && days > 0 ? DB.list('products').filter((x) => x.active !== false && (x.product || 'dogflow') === (k.productId || 'dogflow') && Number(x.licenseDays) > 0 && Number(x.licenseDevices) === dev).sort((a, b) => a.licenseDays - b.licenseDays) : [];
+    const act = packs.map((x) => '<a class="btn sm gold" href="index.html#renew=' + encodeURIComponent(x.id) + '~' + encodeURIComponent(k.keyId) + '">🔄 ต่อ ' + Number(x.licenseDays) + ' วัน · ' + B(DB.price(x)) + '</a>').join('');
+    out.set(k, '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">' + tag + '<span style="font-size:12.5px;color:var(--mut)">' + (dead ? 'หมดเมื่อ ' : 'ใช้ได้ถึง ') + new Date(until).toLocaleDateString('th-TH') + '</span>' + act + '</div>');
   });
   return out;
 }
