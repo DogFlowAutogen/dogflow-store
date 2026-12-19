@@ -14,7 +14,7 @@
 <script type="application/ld+json" id="ldApp">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dogflowautogen.github.io/dogflow-store/#org","name":"DogFlow","url":"https://dogflowautogen.github.io/dogflow-store/","logo":"https://dogflowautogen.github.io/dogflow-store/assets/logo-512.png"},{"@type":"WebSite","@id":"https://dogflowautogen.github.io/dogflow-store/#site","url":"https://dogflowautogen.github.io/dogflow-store/","name":"DogFlow Auto Gen","inLanguage":"th","publisher":{"@id":"https://dogflowautogen.github.io/dogflow-store/#org"}},{"@type":"SoftwareApplication","@id":"https://dogflowautogen.github.io/dogflow-store/#app","name":"DogFlow Auto Gen","description":"โปรแกรมสร้างคลิปขายของด้วย AI มี 2 โปรแกรมให้เลือก DogFlow Auto Gen (Google Flow) และ DogMeta Auto Gen (ใช้ Meta AI) · DogFlow มี Auto ปักตะกร้าอัตโนมัติ · Flow Bot · Auto Story · Podcast คิดบท สร้างภาพ ทำคลิปมีเสียงพูด ต่อได้หลายฉาก (สูงสุด 10 ฉาก ขึ้นกับแต่ละโหมด) แล้วโพสต์ TikTok / Facebook / Shopee ให้เอง รันหลายบัญชีพร้อมกันได้","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","softwareRequirements":"Google Chrome หรือ Microsoft Edge, บัญชี Gemini Ultra หรือ Pro","inLanguage":"th","url":"https://dogflowautogen.github.io/dogflow-store/","image":"https://dogflowautogen.github.io/dogflow-store/assets/og-dogflow.jpg","publisher":{"@id":"https://dogflowautogen.github.io/dogflow-store/#org"}},{"@type":"SoftwareApplication","@id":"https://dogflowautogen.github.io/dogflow-store/#app-meta","name":"DogMeta Auto Gen","description":"โปรแกรมสร้างคลิปขายของด้วย Meta AI: ให้ Meta AI คิดบท บทพูด และมุมกล้อง เจนคลิปแนวตั้งมีเสียงในตัว แล้วโพสต์ TikTok / Facebook / Shopee ให้เอง รันหลายบัญชีพร้อมกันได้","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","softwareRequirements":"Google Chrome หรือ Microsoft Edge, บัญชี Meta AI","inLanguage":"th","url":"https://dogflowautogen.github.io/dogflow-store/","image":"https://dogflowautogen.github.io/dogflow-store/assets/app-meta-bot.png","publisher":{"@id":"https://dogflowautogen.github.io/dogflow-store/#org"}}]}</script>
 <!-- [2026-10-12, user — "เข้าใช้งานเว็บรู้สึกหน่วง"] ตรวจพบ: สคริปต์ 5 ตัวโหลดทีละตัวต่อกัน (ตัวถัดไปเริ่มหลังตัวก่อนจบ ~4 วิกว่าจะเริ่มดึงข้อมูล) → preload ให้ดาวน์โหลดพร้อมกัน · preconnect ไปเซิร์ฟเวอร์ข้อมูล/รูป · ฟอนต์ Google โหลดแบบไม่บล็อกการแสดงผล -->
 <link rel="preconnect" href="https://jdrxunjhyqdhhxyuxpjl.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="config.js"><link rel="preload" as="script" href="vendor/supabase.js"><link rel="preload" as="script" href="store.common.js?v=20261118q"><link rel="preload" as="script" href="store.local.js?v=20261128a"><link rel="preload" as="script" href="store.supabase.js?v=20261218renew">
+<link rel="preload" as="script" href="config.js"><link rel="preload" as="script" href="vendor/supabase.js"><link rel="preload" as="script" href="store.common.js?v=20261118q"><link rel="preload" as="script" href="store.local.js?v=20261219rv"><link rel="preload" as="script" href="store.supabase.js?v=20261219rv">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"></noscript>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23171109%22/%3E%3Cg transform=%22translate%2812%2C13.5%29 scale%280.76%29%22%3E%3Cg fill=%22%23ff9e2c%22%3E%3Cellipse cx=%2224%22 cy=%2244%22 rx=%228%22 ry=%2210.5%22 transform=%22rotate%28-24 24 44%29%22/%3E%3Cellipse cx=%2240%22 cy=%2226%22 rx=%228.5%22 ry=%2211%22 transform=%22rotate%28-8 40 26%29%22/%3E%3Cellipse cx=%2260%22 cy=%2226%22 rx=%228.5%22 ry=%2211%22 transform=%22rotate%288 60 26%29%22/%3E%3Cellipse cx=%2276%22 cy=%2244%22 rx=%228%22 ry=%2210.5%22 transform=%22rotate%2824 76 44%29%22/%3E%3Cpath d=%22M50 46 C 66 46%2C 80 60%2C 76 72 C 72 84%2C 60 82%2C 50 82 C 40 82%2C 28 84%2C 24 72 C 20 60%2C 34 46%2C 50 46 Z%22/%3E%3C/g%3E%3Cpath d=%22M44 58 L44 74 L60 66 Z%22 fill=%22%23171109%22 stroke=%22%23171109%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E">
 <script>/* เบราว์เซอร์เก่า (IE ฯลฯ): ใช้ ES5 เท่านั้น เพื่อแจ้งให้เปิดด้วยเบราว์เซอร์ใหม่ */
@@ -45,6 +45,8 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
 .ucard .uc-alert span,.ucard .uc-line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .uc-line{font-size:13px;line-height:1.55}
 .ucard .uc-more{display:flex;justify-content:space-between;margin-top:auto;padding-top:9px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:color-mix(in srgb,var(--c) 78%,var(--fg))}
+.ucard .uc-views{position:absolute;top:12px;right:12px;z-index:1;padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:700;line-height:1.6;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ucard .uc-views[hidden]{display:none}
 .uc-more i{font-style:normal;transition:transform .18s}.ucard:hover .uc-more i{transform:translateX(4px)}
 .mbox.relbox{width:min(520px,100%);padding:0;overflow:auto}
 .rel-head{display:flex;gap:13px;align-items:center;padding:18px;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2))}
@@ -310,8 +312,8 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
 <script src="pw-eye.js?v=20261014a" defer></script>
 <script src="vendor/supabase.js"></script>
 <script src="store.common.js?v=20261118q"></script>
-<script src="store.local.js?v=20261128a"></script>
-<script src="store.supabase.js?v=20261201vv"></script>
+<script src="store.local.js?v=20261219rv"></script>
+<script src="store.supabase.js?v=20261219rv"></script>
 <script src="trial-text.js?v=20261125t"></script>
 <script src="site-traffic.js?v=20261028b" defer></script>
 <script src="contact-form.js?v=20261028a" defer></script>
@@ -340,6 +342,18 @@ const REL_ICON = {
   dogmeta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5C3.6 5 1.5 9.5 1.5 13.5c0 3 1.5 5 3.8 5 2.4 0 3.9-2.3 6.7-7 2.8 4.7 4.3 7 6.7 7 2.3 0 3.8-2 3.8-5C22.5 9.5 20.4 5 17 5c-2 0-3.5 1.6-5 3.8C10.5 6.6 9 5 7 5zm-.1 3c1.1 0 2.1 1 3.4 3-2.2 3.6-3.3 4.8-4.7 4.8-.9 0-1.4-.9-1.4-2.5C4.2 10.5 5.4 8 6.9 8zm10.2 0c1.5 0 2.7 2.5 2.7 5.3 0 1.6-.5 2.5-1.4 2.5-1.4 0-2.5-1.2-4.7-4.8 1.3-2 2.3-3 3.4-3z"/></svg>'
 };
 let relCards = {};
+// [2026-12-19 ผู้ใช้สั่ง] ยอดเข้าดูบนการ์ดรุ่น (มุมขวาบน) — สะสมต่อโปรแกรม ไม่รีเซ็ตเมื่อออกรุ่นใหม่ · นับเมื่อกดดูรายละเอียด · ยังไม่ได้ลงตาราง = ไม่แสดง
+let relViews = null, relViewsAsked = false;
+async function loadRelViews() {
+  if (relViewsAsked || !DB.releaseViews) return; relViewsAsked = true;
+  const m = await DB.releaseViews(); if (!m) return;
+  relViews = { ...m, ...relViews };   // ค่าที่เพิ่งนับระหว่างรอใหม่กว่า
+  Object.keys(relCards).forEach(showRelViews);
+}
+function showRelViews(key) {
+  const el = document.querySelector('[data-v="release:' + key + '"]'); if (!el || !relViews) return;
+  el.textContent = '👁 ' + fmtViews(relViews[key]); el.hidden = false;
+}
 function relInfo(key, name, r, ver) {
   const lines = String((r && r.notes) || '').split(/\n/).map((x) => x.trim()).filter(Boolean);
   const at = r && r.releasedAt ? new Date(r.releasedAt) : null, ok = at && !isNaN(at);
@@ -356,15 +370,17 @@ function renderRelCards(lv, shownVer) {
   relCards = {};
   $('#ver').innerHTML = list.map((c) => { relCards[c.key] = c;
     return '<button type="button" class="ucard' + (c.key === 'dogmeta' ? ' meta' : '') + '" data-rel="' + c.key + '" aria-haspopup="dialog">'
+      + '<span class="uc-views" data-v="release:' + c.key + '" title="ยอดเข้าดู"' + (relViews ? '>👁 ' + fmtViews(relViews[c.key]) : ' hidden>') + '</span>'
       + '<span class="uc-top"><span class="uc-logo">' + REL_ICON[c.key] + '</span><span><span class="uc-name">' + E(c.name) + '</span><span class="uc-ver">' + E(c.ver) + '</span></span></span>'
       + '<span class="uc-meta">' + (c.isNew ? '<span class="uc-new">รุ่นใหม่</span>' : '<span></span>') + '<span>' + E(c.day) + '</span></span>'
       + (c.alerts[0] ? '<span class="uc-alert"><span>⚠️ ' + E(c.alerts[0]) + '</span></span>' : '')
       + (c.items[0] ? '<span class="uc-line">' + E(c.items[0]) + '</span>' : '')
       + '<span class="uc-more">ดูรายละเอียด <i>→</i></span></button>';
   }).join('');
+  loadRelViews();
 }
 function openRel(key) {
-  const c = relCards[key]; if (!c) return; const r = c.r || {}, box = $('#relBox');
+  const c = relCards[key]; if (!c) return; countView('release', key); const r = c.r || {}, box = $('#relBox');
   box.className = 'mbox relbox' + (key === 'dogmeta' ? ' meta' : '');
   const facts = [r.releasedAt ? 'เผยแพร่ ' + E(DFCommon.thaiDateTime(r.releasedAt)) : '', r.sizeBytes ? 'ขนาด ' + (r.sizeBytes / 1e6).toFixed(1) + ' MB' : '', 'Windows'].filter(Boolean);
   box.innerHTML = '<div class="rel-head"><span class="uc-logo">' + REL_ICON[key] + '</span><div><h3>' + E(c.name + ' ' + c.ver) + '</h3><p>มีอะไรใหม่ในรุ่นนี้</p></div><button type="button" class="rel-x" data-close aria-label="ปิด">✕</button></div>'
@@ -582,6 +598,7 @@ function fmtViews(n) { n = Number(n) || 0; return n >= 1e6 ? (n / 1e6).toFixed(1
 async function countView(entity, id) {
   try { const k = 'df-wv-' + entity + id, t = Number(localStorage.getItem(k)) || 0; if (Date.now() - t < 216e5) return; localStorage.setItem(k, String(Date.now())); } catch (e) { /* ไม่มี localStorage ก็นับตามปกติ */ }
   const n = await DB.countView(entity, id); if (n == null) return;
+  if (entity === 'release') { relViews = { ...relViews, [id]: n }; showRelViews(id); return; }
   if (String(id).startsWith('yt-')) { ytViews = ytViews || {}; ytViews[id] = n; renderTuts(); }
   document.querySelectorAll('[data-v="' + entity + ':' + id + '"]').forEach((el) => { el.textContent = '👁 ' + fmtViews(n); });
 }
