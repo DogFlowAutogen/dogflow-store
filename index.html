@@ -515,14 +515,16 @@ async function loadYtVideos() {
 let tutTab = 'guide';
 const isGuideTut = (t) => /^\s*ep\s*\d/i.test(String(t.title || ''));
 const tutTabList = () => tutList().filter((t) => (tutTab === 'guide') === isGuideTut(t));
-const TUT_HOME = 8;
+const TUT_HOME = 8; let tutPage = 1;   // [2026-12-21 ผู้ใช้สั่ง] 4 คอลัมน์ 2 แถว = 8 คลิปต่อหน้า · คลิปมากขึ้นเพิ่มหน้าเอง (แบบเดียวกับผลงานลูกค้า)
 function renderTuts() {
   const A = tutList(); $('#guide').hidden = !A.length; const L = tutTabList();
   $('#tutTabs').innerHTML = [['guide', '📘 คู่มือการใช้งานโปรแกรม'], ['demo', '🎬 ตัวอย่างการทำงานของโปรแกรม']].map((x) => '<button type="button" class="chip' + (tutTab === x[0] ? ' on' : '') + '" data-tt="' + x[0] + '">' + x[1] + '</button>').join('');
-  const more = $('#tutMore'); more.hidden = L.length <= TUT_HOME; more.textContent = 'ดูคลิปเพิ่มเติม (ทั้งหมด ' + L.length + ' คลิป)';
+  $('#tutMore').hidden = true; const PG = Math.max(1, Math.ceil(L.length / TUT_HOME)); if (tutPage > PG) tutPage = PG;
   if ($('#mGuide').classList.contains('on')) renderGuideList();
-  $('#tuts').innerHTML = !L.length ? '<p style="color:var(--muted)">ยังไม่มีคลิปในหมวดนี้</p>' : L.slice(0, TUT_HOME).map((t) => { const em = t.kind === 'link' ? DB.embed(t.url) : null;
+  $('#tuts').innerHTML = !L.length ? '<p style="color:var(--muted)">ยังไม่มีคลิปในหมวดนี้</p>' : L.slice((tutPage - 1) * TUT_HOME, tutPage * TUT_HOME).map((t) => { const em = t.kind === 'link' ? DB.embed(t.url) : null;
     return `<article class="pc" data-tut="${E(t.id)}" style="cursor:pointer"><div class="pic" style="font-size:54px">${(t.thumb || (em && em.thumb)) ? `<img src="${E(t.thumb || em.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '▶️'}${t.views != null ? `<span class="wkv" data-v="tutorials:${E(t.id)}" title="ยอดเข้าชม">👁 ${fmtViews(t.views)}</span>` : ''}</div><div class="bd"><h3>${E(t.title)}</h3><div class="d">${E(t.desc || '')}</div><span class="btn sm">▶ ดูวิดีโอ</span></div></article>`; }).join('');
+  let pg = $('#tutPager'); if (!pg) { pg = document.createElement('div'); pg.id = 'tutPager'; pg.className = 'chips'; pg.style.cssText = 'justify-content:center;margin:18px 0 0'; $('#tuts').after(pg); }
+  pg.innerHTML = PG > 1 ? '<button class="chip" data-tp="' + (tutPage - 1) + '"' + (tutPage > 1 ? '' : ' disabled') + '>‹</button>' + Array.from({ length: PG }, (_, i) => '<button class="chip' + (i + 1 === tutPage ? ' on' : '') + '" data-tp="' + (i + 1) + '">' + (i + 1) + '</button>').join('') + '<button class="chip" data-tp="' + (tutPage + 1) + '"' + (tutPage < PG ? '' : ' disabled') + '>›</button>' : '';
 }
 // ตัวเล่นคู่มือ: ขนาดผูกกับความสูงจอ (--wh) เหมือนหน้าต่างผลงานลูกค้า — เห็นครบทุกส่วน (ชื่อ/วิดีโอ/คำอธิบาย/ปุ่มปิด) โดยไม่มีแถบเลื่อน · วิดีโอที่อัปโหลดปรับตามสัดส่วนจริงเมื่อโหลดข้อมูลแล้ว
 const vidSize = (vertical, ar) => (vertical ? 'height:var(--wh);width:auto;max-width:100%;' : 'width:min(100%,calc(var(--wh) * 16 / 9));height:auto;') + 'aspect-ratio:' + ar + ';';
@@ -574,7 +576,7 @@ $('#gList').onclick = (e) => { const c = e.target.closest('[data-g]'); if (c) sh
 $('#gBox').onclick = (e) => { if (e.target.closest('.gplay')) playGuide(); };
 document.addEventListener('click', (e) => { if (e.target.closest('[data-close]') || e.target.classList.contains('modal')) stopGuide(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#mGuide').classList.contains('on')) { $('#mGuide').classList.remove('on'); stopGuide(); } });
-$('#tutTabs').onclick = (e) => { const b = e.target.closest('[data-tt]'); if (b && b.dataset.tt !== tutTab) { tutTab = b.dataset.tt; renderTuts(); } };
+$('#tutTabs').onclick = (e) => { const b = e.target.closest('[data-tt]'); if (b && b.dataset.tt !== tutTab) { tutTab = b.dataset.tt; tutPage = 1; renderTuts(); } };
 $('#tuts').onclick = (e) => { const c = e.target.closest('[data-tut]'); if (c) playTut(c.dataset.tut); };
 // ปิดวิดีโอเมื่อปิดหน้าต่าง (หยุดเสียง)
 document.addEventListener('click', (e) => { if (e.target.closest('[data-close]') || e.target.classList.contains('modal')) $('#vBox').innerHTML = ''; });
@@ -621,6 +623,7 @@ function fitModal(sel) {
   const over = bx.scrollHeight - bx.clientHeight; if (over > 0) bx.style.setProperty('--wh', Math.max(80, base - over - 2) + 'px');
 }
 window.addEventListener('resize', () => { fitModal('#mWork'); fitModal('#mVideo'); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-tp]'); if (!b || b.disabled) return; tutPage = Number(b.dataset.tp) || 1; renderTuts(); $('#guide').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 $('#workTabs').onclick = (e) => { const b = e.target.closest('[data-wf]'); if (!b) return; workFilter = b.dataset.wf; workPage = 1; renderWorks(); };
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-wp]'); if (!b || b.disabled) return; workPage = Number(b.dataset.wp) || 1; renderWorks(); $('#works').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 $('#workList').onclick = (e) => { const c = e.target.closest('[data-work]'); if (c) playWork(c.dataset.work); };
