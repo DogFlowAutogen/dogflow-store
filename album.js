@@ -1,4 +1,4 @@
-// อัลบั้มภาพโปรแกรม แบบปกอัลบั้ม — ภาพอยู่ที่ assets/album/<โปรแกรม>-01..15.jpg
+// อัลบั้มภาพโปรแกรม แบบปกอัลบั้ม — ภาพเต็มอยู่ที่ assets/album/<โปรแกรม>-01..15.jpg · ภาพย่อ 480px ชื่อเดียวกันใน assets/album/thumb/
 (() => {
   const box = document.getElementById('albumBox'); if (!box) return;
   const T = [['Dashboard'], ['BOT'], ['Products'], ['Auto Post'], ['Library'], ['Accounts'], ['ควบคุมมือถือ'], ['วอร์ม TikTok'], ['วอร์ม Shopee'], ['Auto Story'], ['Podcast'], ['Activity Log'], ['Settings'], ['เกี่ยวกับโปรแกรม'], ['Tutorials']];
@@ -27,7 +27,7 @@
     views = { ...views, [id]: n }; paint();
   }
   const cur = () => P.find((p) => p.k === opened);
-  const img = (p, i) => `<img loading="lazy" src="${p.items[i].src}" alt="${p.name} — ${p.items[i].t}">`;
+  const img = (p, i) => `<img loading="lazy" decoding="async" src="${p.items[i].src.replace('album/', 'album/thumb/')}" alt="${p.name} — ${p.items[i].t}">`;
   function render() {
     const p = cur();
     box.innerHTML = `<div class="alb-covers">${P.map((x) => `<button type="button" class="alb-cover alb-${x.k}" data-open="${x.k}" aria-expanded="${x.k === opened}"><span class="alb-stack">${img(x, 3)}${img(x, 4)}${img(x, 0)}</span><b>${x.name}</b><small>${x.sub} · ${x.items.length} ภาพ ${x.k === opened ? '· กำลังเปิดอยู่' : '· กดเพื่อเปิด'} <span data-total="${x.k}"></span></small></button>`).join('')}</div>`
