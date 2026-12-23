@@ -1,0 +1,25 @@
+/* อัลบั้มภาพโปรแกรม แบบปกอัลบั้ม (คู่กับ album.js) */
+.alb-covers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:30px;margin:8px 0 28px}
+.alb-dogflow{--a:#0f9f84}.alb-dogmeta{--a:#7c4dff}
+.alb-cover{display:block;width:100%;padding:0 18px 0 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.alb-stack{display:block;position:relative;margin-bottom:12px}
+.alb-stack img{display:block;width:100%;aspect-ratio:1279/970;object-fit:cover;border-radius:14px;border:3px solid var(--surface);box-shadow:0 8px 20px #0004;transition:transform .25s}
+.alb-stack img:nth-child(1),.alb-stack img:nth-child(2){position:absolute;inset:0;height:100%}
+.alb-stack img:nth-child(1){transform:rotate(5deg) translate(12px,-4px)}
+.alb-stack img:nth-child(2){transform:rotate(2.5deg) translate(6px,-2px)}
+.alb-stack img:nth-child(3){position:relative}
+.alb-cover:hover .alb-stack img:nth-child(1){transform:rotate(8deg) translate(18px,-6px)}
+.alb-cover:hover .alb-stack img:nth-child(2){transform:rotate(4deg) translate(9px,-3px)}
+.alb-cover b{display:block;color:var(--a);font-size:21px}
+.alb-cover small{color:var(--muted);font-size:14px}
+.alb-open{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,44vw),1fr));gap:12px}
+.alb-shot{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;background:#0b0e0d;cursor:zoom-in;font:inherit}
+.alb-shot img{display:block;width:100%;aspect-ratio:1279/970;object-fit:cover}
+.alb-shot span{position:absolute;inset:auto 0 0;padding:22px 10px 8px;color:#fff;font-size:14px;text-align:left;background:linear-gradient(#0000,#000d)}
+.alb-lb{position:fixed;inset:0;z-index:1000;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;color:#fff;text-align:center}
+.alb-lb[hidden]{display:none}
+.alb-lb img{max-width:96vw;max-height:80vh;border-radius:8px}
+.alb-lb div{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.alb-lb button{background:#333;border:1px solid #555;border-radius:999px;color:#fff;padding:6px 14px;font:inherit;cursor:pointer}
+.alb-shot em{position:absolute;top:8px;right:8px;padding:1px 9px;border-radius:99px;background:#000b;color:#fff;font-size:12px;font-style:normal;font-weight:700}
+.alb-shot em[hidden]{display:none}
