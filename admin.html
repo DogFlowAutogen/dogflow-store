@@ -164,7 +164,9 @@ function confirmDlg(o) {
     ok.textContent = o.okText || 'ตกลง'; $('#dlgCancel').textContent = o.cancelText || 'ยกเลิก'; ok.disabled = !!o.check;
     // fields (ไม่บังคับ): [{k,label,type:'text'|'password'|'textarea'|'check',hint,placeholder,value,rows}] — ผ่านแล้วคืนอ็อบเจ็กต์ค่าที่กรอก · o.validate(values) คืนข้อความผิดพลาดหรือว่าง
     const fl = o.fields || [], fw = $('#dlgFields'), er = $('#dlgErr'); er.hidden = true; fw.hidden = !fl.length;
-    fw.innerHTML = fl.map((x) => x.type === 'check'
+    fw.innerHTML = fl.map((x) => x.type === 'radio'   // [2026-12-25] ติ๊กเลือกได้ข้อเดียว · opts: [ค่า, ป้าย, ปิดเลือก]
+      ? '<div class="dlg-f" role="radiogroup"><span>' + E(x.label) + '</span>' + x.opts.map(([a, b, off]) => '<label class="dlg-ck"' + (off ? ' style="opacity:.55"' : '') + '><input type="radio" name="' + E(x.k) + '" value="' + E(a) + '"' + (off ? ' disabled' : '') + '><span>' + E(b) + '</span></label>').join('') + '</div>'
+      : x.type === 'check'
       ? '<label class="dlg-ck"><input type="checkbox" name="' + E(x.k) + '"' + (x.value ? ' checked' : '') + '><span>' + E(x.label) + '</span></label>'
       : '<label class="dlg-f"><span>' + E(x.label) + '</span>' + (x.type === 'select' ? '<select name="' + E(x.k) + '" style="width:100%">' + (x.opts || []).map(([a, b]) => '<option value="' + E(a) + '"' + (String(x.value) === String(a) ? ' selected' : '') + '>' + E(b) + '</option>').join('') + '</select>' : x.type === 'textarea' ? '<textarea name="' + E(x.k) + '" rows="' + (x.rows || 3) + '" placeholder="' + E(x.placeholder || '') + '">' + E(x.value || '') + '</textarea>'
         : '<input name="' + E(x.k) + '" type="' + (x.type || 'text') + '" placeholder="' + E(x.placeholder || '') + '" value="' + E(x.value || '') + '" autocomplete="off">') + (x.hint ? '<small>' + E(x.hint) + '</small>' : '') + '</label>').join('');
@@ -610,15 +612,17 @@ const A = {
         return editor('แก้ไขออเดอร์ ' + o.id, [{ k: 'name', label: 'ชื่อผู้สั่ง', full: true }, { k: 'phone', label: 'เบอร์โทร' }, { k: 'email', label: 'อีเมล' }, { k: 'note', label: 'หมายเหตุ (ภายใน)', type: 'textarea', full: true }],
           { id: o.id, name: o.customer.name || '', phone: o.customer.phone || '', email: o.customer.email || '', note: o.note || '' }, (x) => DB.updateOrder(o.id, x)); }
       if (b.dataset.oswap) { const o = DB.find('orders', b.dataset.oswap), ks = swapKeys(o);   // [2026-12-25] เปลี่ยนโปรแกรมของคีย์ที่ซื้อผิด
-        if (!ks.length) return; const PN = DFCommon.productName, other = (k) => (k.productId === 'dogmeta' ? 'dogflow' : 'dogmeta'), one = ks.length === 1 ? ks[0] : null;
-        const orig = (k) => { const p = DB.find('products', String(k.slot).split('#')[0]); return p ? p.product || 'dogflow' : ''; }, moved = ks.filter((k) => orig(k) && orig(k) !== k.productId);
-        const v = await confirmDlg({ title: one ? 'เปลี่ยนคีย์นี้เป็น ' + PN(other(one)) + '?' : 'เปลี่ยนโปรแกรมของคีย์', sub: o.id, body: 'ใช้คีย์เดิม วันหมดอายุเดิม จำนวนเครื่องเดิม · คีย์จะใช้กับโปรแกรมเดิมไม่ได้อีก · ระบบแจ้งลูกค้าให้อัตโนมัติ · รายการและยอดในออเดอร์ไม่เปลี่ยน',
-          rows: [['ลูกค้า', o.customer.name + ' · ' + o.customer.email], ...(one ? [['คีย์', one.key], ['เปลี่ยนจาก', PN(one.productId) + ' → ' + PN(other(one))]] : [])],
-          warn: moved.length ? '⚠ เคยเปลี่ยนโปรแกรมมาแล้ว: ' + moved.map((k) => k.key).join(', ') : '',
-          fields: one ? [] : [{ k: 'key', label: 'เลือกคีย์', type: 'select', opts: ks.map((k) => [k.keyId, k.key + ' · ' + PN(k.productId) + ' → ' + PN(other(k))]) }],
-          check: 'ลูกค้ายืนยันแล้วว่าต้องการเปลี่ยนโปรแกรม', okText: 'เปลี่ยนโปรแกรม', cancelText: 'ยกเลิก' });
-        if (!v) return; const k = one || ks.find((x) => x.keyId === v.key); b.disabled = true; b.textContent = '⏳ กำลังเปลี่ยน...'; let r; try { r = await DB.changeKeyProduct(k.keyId, other(k)); } catch (x) { r = { ok: false, errors: [x.message] }; } render();
-        return confirmDlg(r.ok ? { success: true, hideCancel: true, okText: 'ปิด', title: 'เปลี่ยนเป็น ' + PN(other(k)) + ' แล้ว', sub: o.id, body: 'ให้ลูกค้าดาวน์โหลด ' + PN(other(k)) + ' จากหน้าโปรไฟล์ แล้วใส่คีย์เดิม' + (r.noticed ? '' : ' · ⚠ ส่งแจ้งเตือนลูกค้าไม่สำเร็จ ให้แจ้งเอง') } : { danger: true, hideCancel: true, okText: 'รับทราบ', title: 'เปลี่ยนโปรแกรมไม่สำเร็จ', sub: o.id, body: r.errors.join(' / ') }); }
+        if (!ks.length) return; const PN = DFCommon.productName, item = (k) => o.items.find((i) => String(i.id) === String(k.slot).split('#')[0]) || {};
+        let k = ks[0];   // หลายคีย์ → เลือกคีย์ก่อน แล้วค่อยเลือกโปรแกรม
+        if (ks.length > 1) { const p = await confirmDlg({ title: 'เลือกคีย์ที่จะเปลี่ยนโปรแกรม', sub: o.id, body: 'ออเดอร์นี้มีหลายคีย์ เปลี่ยนได้ทีละดอก', fields: [{ k: 'key', label: 'คีย์', type: 'radio', opts: ks.map((x) => [x.keyId, x.key + ' · ' + PN(x.productId)]) }], validate: (x) => (x.key ? '' : 'เลือกคีย์ก่อน'), okText: 'ถัดไป', cancelText: 'ยกเลิก' }); if (!p) return; k = ks.find((x) => x.keyId === p.key); }
+        const it = item(k), days = Number(it.lic_days) || 0, until = k.validUntil || (days ? new Date(k.issuedAt).getTime() + days * 864e5 : 0), first = (DB.find('products', it.id) || {}).product || it.product || k.productId;
+        const v = await confirmDlg({ title: 'ยืนยันเปลี่ยนโปรแกรมของคีย์', sub: o.id, body: 'หลังเปลี่ยน: คีย์ใช้กับโปรแกรมเดิมไม่ได้อีก · คีย์ วันหมดอายุ และจำนวนเครื่องคงเดิม · รายการและยอดในออเดอร์ไม่เปลี่ยน · ระบบแจ้งลูกค้าให้อัตโนมัติ',
+          rows: [['ลูกค้า', o.customer.name + ' · ' + o.customer.email], ['คีย์', k.key], ['แพ็กเกจที่ซื้อ', it.name || '—'], ['ยอดออเดอร์', B(o.total)], ['หมดอายุ', until ? fmt(until) : 'ตลอดชีพ'], ['จำนวนเครื่อง', it.lic_devices || '—'], ['โปรแกรมตอนนี้', PN(k.productId)]],
+          warn: first !== k.productId ? '⚠ คีย์นี้เคยเปลี่ยนโปรแกรมมาแล้ว (ตอนซื้อเป็น ' + PN(first) + ')' : '',
+          fields: [{ k: 'to', label: 'เลือกโปรแกรมที่จะเปลี่ยนเป็น', type: 'radio', opts: prodOpts().map(([id, n]) => [id, n + (id === k.productId ? ' (ใช้อยู่ตอนนี้)' : ''), id === k.productId]) }], validate: (x) => (x.to ? '' : 'ติ๊กเลือกโปรแกรมที่จะเปลี่ยนก่อน'),
+          check: 'ลูกค้ายืนยันแล้วว่าต้องการเปลี่ยนโปรแกรม', okText: 'ยืนยันเปลี่ยนโปรแกรม', cancelText: 'ยกเลิก' });
+        if (!v) return; b.disabled = true; b.textContent = '⏳ กำลังเปลี่ยน...'; let r; try { r = await DB.changeKeyProduct(k.keyId, v.to); } catch (x) { r = { ok: false, errors: [x.message] }; } render();
+        return confirmDlg(r.ok ? { success: true, hideCancel: true, okText: 'ปิด', title: 'เปลี่ยนเป็น ' + PN(v.to) + ' แล้ว', sub: o.id, body: 'ให้ลูกค้าดาวน์โหลด ' + PN(v.to) + ' จากหน้าโปรไฟล์ แล้วใส่คีย์เดิม' + (r.noticed ? '' : ' · ⚠ ส่งแจ้งเตือนลูกค้าไม่สำเร็จ ให้แจ้งเอง') } : { danger: true, hideCancel: true, okText: 'รับทราบ', title: 'เปลี่ยนโปรแกรมไม่สำเร็จ', sub: o.id, body: r.errors.join(' / ') }); }
       if (b.dataset.odel) { const o = DB.find('orders', b.dataset.odel);   // [2026-11-18] ลบออเดอร์ที่ยังไม่มีผลทางการเงิน (รอชำระ/สลิปไม่ผ่าน/ยกเลิก · ไม่มีคีย์)
         const v = await confirmDlg({ danger: true, title: 'ลบออเดอร์นี้ถาวร?', sub: o.id, body: 'ออเดอร์และสลิปที่แนบจะหายจากระบบ ย้อนกลับไม่ได้ (สต็อกจะถูกคืนให้ถ้ายังไม่ได้ยกเลิก) · ลบได้เฉพาะออเดอร์ที่ยังไม่ชำระ/ไม่มีคีย์ — ออเดอร์ที่ชำระแล้วให้ใช้ "ยกเลิก"',
           rows: [['ผู้สั่ง', o.customer.name + ' · ' + o.customer.email], ['รายการ', o.items.map((i) => i.name + '×' + i.qty).join(', ')], ['ยอด', B(o.total)], ['สถานะ', o.status]],
