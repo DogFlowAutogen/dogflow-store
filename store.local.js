@@ -180,6 +180,7 @@
  ids.forEach((m) => DB.addNotice(m, 'update', 'มีเวอร์ชันใหม่ v' + r.version, 'ดาวน์โหลดได้ที่หน้าโปรไฟล์ → ดาวน์โหลดโปรแกรม')); r.announcedAt = new Date().toISOString(); save(); return { ok: true, count: ids.length };
  },
  async setEmailUpdates(on) { const m = DB.me(); if (m) { m.emailUpdates = !!on; save(); } return { ok: true }; },
+ linkKey: async () => ({ ok: false, errors: ['โหมดทดลองไม่รองรับ — ใช้ Supabase + License Server'] }),
  changeKeyProduct: async () => ({ ok: false, errors: ['โหมดทดลองไม่รองรับ — ใช้ Supabase + License Server'] }),
  revokeKeys: async () => ({ ok: false, errors: ['โหมดทดลองไม่รองรับ — ใช้ Supabase + License Server'] }),
  restoreKeys: async () => ({ ok: false, errors: ['โหมดทดลองไม่รองรับ'] }),
