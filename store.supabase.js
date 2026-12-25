@@ -240,6 +240,8 @@
     // แอดมิน: ระงับ/คืนสิทธิ์คีย์ของสมาชิกที่ License Server (Edge Function revoke-keys)
     // แปะลิงก์ที่กดแชร์จากแอป (รวมลิงก์ย่อ vm.tiktok.com) → ลิงก์เต็ม + ชื่อ/เครดิต/ภาพปก + ตรวจว่าฝังได้ (Edge Function clip-resolve, แอดมินเท่านั้น)
     async resolveClip(url) { const { data, error } = await sb.functions.invoke('clip-resolve', { body: { url } }); if (error) return { ok: false, errors: [await fnErr(error)] }; return data && data.ok ? data : { ok: false, errors: [(data && data.error) || 'ตรวจลิงก์ไม่สำเร็จ'] }; },
+    // [2026-12-25] เปลี่ยนโปรแกรมของคีย์ที่ซื้อผิด (DogFlow ↔ DogMeta)
+    async changeKeyProduct(keyId, product) { const { data, error } = await sb.functions.invoke('change-product', { body: { keyId, product } }); if (error) return { ok: false, errors: [await fnErr(error)] }; if (data.ok) { await loadDynamic(); emit(); } return data.ok ? { ok: true, noticed: data.noticed } : { ok: false, errors: [data.error] }; },
     async revokeKeys(memberId, reason) { const { data, error } = await sb.functions.invoke('revoke-keys', { body: { memberId, reason } }); if (error) return { ok: false, errors: [await fnErr(error)] }; await loadDynamic(); emit(); return data.ok ? { ok: true, changed: data.changed } : { ok: false, errors: data.errors || [data.error] }; },
     async restoreKeys(memberId) { const { data, error } = await sb.functions.invoke('revoke-keys', { body: { memberId, restore: true } }); if (error) return { ok: false, errors: [await fnErr(error)] }; await loadDynamic(); emit(); return data.ok ? { ok: true, changed: data.changed } : { ok: false, errors: data.errors || [data.error] }; },
     // [2026-10-14] คีย์ทดลองใช้ฟรี: สมาชิกเห็นของตัวเอง (RLS) · แอดมินเห็นทั้งหมด · ออกคีย์ผ่าน Edge Function issue-trial (แอดมินเท่านั้น)

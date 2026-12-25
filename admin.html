@@ -55,8 +55,8 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
 <script src="pw-eye.js?v=20261014a" defer></script>
 <script src="vendor/supabase.js"></script>
 <script src="store.common.js?v=20261118u"></script>
-<script src="store.local.js?v=20261128a"></script>
-<script src="store.supabase.js?v=20261201vv"></script>
+<script src="store.local.js?v=20261225cp"></script>
+<script src="store.supabase.js?v=20261225cp"></script>
 <script src="trial-text.js?v=20261125t"></script>
 <script src="avatar.js"></script>
 <script>
@@ -179,6 +179,10 @@ function confirmDlg(o) {
 let _bc = null;   // ตัวควบคุมหน้าต่างแจ้งลูกค้าทั้งหมด (สร้างตอนกดครั้งแรก)
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-bc]'); if (!b || !authed() || !SB) return; if (!_bc) _bc = AdminBroadcast.create({ DB, host: { toast }, box: $('#bcBox'), modal: $('#mBc') }); _bc.open(); });
 const ovSnap = () => ({ orders: DB.list('orders'), members: DB.list('members'), products: DB.list('products'), tickets: DB.list('tickets') || [], commissions: DB.list('commissions'), payouts: DB.list('payouts'), trialKeys: DB.trialKeys ? DB.trialKeys() : [], trialQ: DB.trialQueue ? DB.trialQueue() : { pending: [] }, trialStats: DB.trialStats ? DB.trialStats() : null, siteStats: DB.siteStats ? DB.siteStats() : null, health: DB.health() });
+// [2026-12-25 ผู้ใช้สั่ง] คีย์ในออเดอร์ที่เปลี่ยนโปรแกรมได้: ชำระแล้ว · ไม่ถูกระงับ · ไม่หมดอายุ · ไม่ใช่คีย์จากแพ็กเกจรวม (ฝั่งเซิร์ฟเวอร์ตรวจซ้ำอีกชั้น)
+const swapKeys = (o) => (['paid', 'done'].includes(o.status) ? o.licenseKeys || [] : []).filter((k) => { if (!k.keyId || k.revoked || /-dog(flow|meta)$/.test(k.slot || '')) return false;
+  const it = o.items.find((i) => String(i.id) === String(k.slot || '').split('#')[0]); if (!it) return false; const d = Number(it.lic_days) || 0;
+  return !d || (k.validUntil ? new Date(k.validUntil).getTime() : new Date(k.issuedAt).getTime() + d * 864e5) > Date.now(); });
 const memKeys = (m) => DB.list('orders').filter((o) => o.memberId === m.id).flatMap((o) => (o.licenseKeys || []).filter((k) => !k.renewed)).concat(DB.trialKeys ? DB.trialKeys(m.id) : []);   // รวมคีย์ทดลอง (ระงับ/คืนสิทธิ์พร้อมกัน — revoke-keys ครอบคลุมทุกคีย์ของสมาชิก)
 const memRows = (m) => { const os = DB.list('orders').filter((o) => o.memberId === m.id), spent = os.filter((o) => ['paid', 'done'].includes(o.status)).reduce((s, o) => s + o.total, 0);
   return [['ชื่อ', m.name], ['อีเมล', m.email], ['โทร', m.phone || '—'], ['สมัครเมื่อ', fmt(m.createdAt)], ['ออเดอร์ / ยอดซื้อ', os.length + ' · ' + B(spent)], ['License key', memKeys(m).length + ' ดอก'], ['คำเตือน', (m.strikes || 0) + '/3 ครั้ง'], ['สถานะ', m.banned ? 'ถูกระงับ' + (m.banReason ? ' — ' + m.banReason : '') : 'ปกติ']]; };
@@ -297,7 +301,7 @@ const V = {
     <td class="c">${o.payment ? `<button class="btn sm ghost" data-slip="${o.id}">ดูสลิป${o.payment.flags.length ? ' ⚠' + o.payment.flags.length : ' ✔'}</button>` : '—'}</td>
     <td><span class="tag ${st[o.status][1]}">${st[o.status][0]}</span>${keyLine}</td>
     <td><div class="acts">${o.status !== 'cancelled' && o.status !== 'paid' && o.status !== 'done' ? `<button class="btn sm danger" data-cancel="${o.id}">ยกเลิก</button>` : ''}${o.status === 'paid' && o.keyStatus === 'pending' ? `<button class="btn sm gold" data-rk="${o.id}">🔁 ออกคีย์ใหม่</button>` : ''}${o.status === 'paid' ? `<button class="btn sm" data-done="${o.id}">เสร็จสิ้น</button>` : ''}</div></td>
-    <td><div class="acts"><button class="btn sm ghost" data-oedit="${o.id}" title="แก้ชื่อ/เบอร์/อีเมลผู้สั่ง และหมายเหตุ">✏️ แก้ไข</button>${canDel ? `<button class="btn sm ghost" data-odel="${o.id}" title="ลบออเดอร์ (เฉพาะที่ยังไม่มีผลทางการเงิน/คีย์)">🗑 ลบ</button>` : ''}</div></td></tr>`; }).join('') || '<tr><td colspan="8" style="color:var(--mut)">ยังไม่มีออเดอร์</td></tr>'}</table></div>`;
+    <td><div class="acts"><button class="btn sm ghost" data-oedit="${o.id}" title="แก้ชื่อ/เบอร์/อีเมลผู้สั่ง และหมายเหตุ">✏️ แก้ไข</button>${SB && swapKeys(o).length ? `<button class="btn sm ghost" data-oswap="${o.id}" title="ลูกค้าซื้อผิดโปรแกรม: เปลี่ยนคีย์ DogFlow ↔ DogMeta">🔄 เปลี่ยนโปรแกรม</button>` : ''}${canDel ? `<button class="btn sm ghost" data-odel="${o.id}" title="ลบออเดอร์ (เฉพาะที่ยังไม่มีผลทางการเงิน/คีย์)">🗑 ลบ</button>` : ''}</div></td></tr>`; }).join('') || '<tr><td colspan="8" style="color:var(--mut)">ยังไม่มีออเดอร์</td></tr>'}</table></div>`;
   },
   products() {
     return `<h1>📦 สินค้า</h1><button class="btn" id="add">＋ เพิ่มสินค้า</button>${progBar(true, (k) => DB.list('products').filter((p) => k === 'all' || (p.product || 'dogflow') === k).length)}<div class="tw" style="margin-top:14px"><table><tr><th></th><th>สินค้า</th><th>หมวด</th><th>ราคา</th><th>สต็อก</th><th>เปิดขาย</th><th></th></tr>
@@ -603,6 +607,16 @@ const A = {
       if (b.dataset.oedit) { const o = DB.find('orders', b.dataset.oedit);   // [2026-11-18] แก้ข้อมูลผู้สั่ง + หมายเหตุ (ไม่แก้สินค้า/ยอด/สถานะ)
         return editor('แก้ไขออเดอร์ ' + o.id, [{ k: 'name', label: 'ชื่อผู้สั่ง', full: true }, { k: 'phone', label: 'เบอร์โทร' }, { k: 'email', label: 'อีเมล' }, { k: 'note', label: 'หมายเหตุ (ภายใน)', type: 'textarea', full: true }],
           { id: o.id, name: o.customer.name || '', phone: o.customer.phone || '', email: o.customer.email || '', note: o.note || '' }, (x) => DB.updateOrder(o.id, x)); }
+      if (b.dataset.oswap) { const o = DB.find('orders', b.dataset.oswap), ks = swapKeys(o);   // [2026-12-25] เปลี่ยนโปรแกรมของคีย์ที่ซื้อผิด
+        if (!ks.length) return; const PN = DFCommon.productName, other = (k) => (k.productId === 'dogmeta' ? 'dogflow' : 'dogmeta'), one = ks.length === 1 ? ks[0] : null;
+        const orig = (k) => { const p = DB.find('products', String(k.slot).split('#')[0]); return p ? p.product || 'dogflow' : ''; }, moved = ks.filter((k) => orig(k) && orig(k) !== k.productId);
+        const v = await confirmDlg({ title: one ? 'เปลี่ยนคีย์นี้เป็น ' + PN(other(one)) + '?' : 'เปลี่ยนโปรแกรมของคีย์', sub: o.id, body: 'ใช้คีย์เดิม วันหมดอายุเดิม จำนวนเครื่องเดิม · คีย์จะใช้กับโปรแกรมเดิมไม่ได้อีก · ระบบแจ้งลูกค้าให้อัตโนมัติ · รายการและยอดในออเดอร์ไม่เปลี่ยน',
+          rows: [['ลูกค้า', o.customer.name + ' · ' + o.customer.email], ...(one ? [['คีย์', one.key], ['เปลี่ยนจาก', PN(one.productId) + ' → ' + PN(other(one))]] : [])],
+          warn: moved.length ? '⚠ เคยเปลี่ยนโปรแกรมมาแล้ว: ' + moved.map((k) => k.key).join(', ') : '',
+          fields: one ? [] : [{ k: 'key', label: 'เลือกคีย์', type: 'select', opts: ks.map((k) => [k.keyId, k.key + ' · ' + PN(k.productId) + ' → ' + PN(other(k))]) }],
+          check: 'ลูกค้ายืนยันแล้วว่าต้องการเปลี่ยนโปรแกรม', okText: 'เปลี่ยนโปรแกรม', cancelText: 'ยกเลิก' });
+        if (!v) return; const k = one || ks.find((x) => x.keyId === v.key); b.disabled = true; b.textContent = '⏳ กำลังเปลี่ยน...'; let r; try { r = await DB.changeKeyProduct(k.keyId, other(k)); } catch (x) { r = { ok: false, errors: [x.message] }; } render();
+        return confirmDlg(r.ok ? { success: true, hideCancel: true, okText: 'ปิด', title: 'เปลี่ยนเป็น ' + PN(other(k)) + ' แล้ว', sub: o.id, body: 'ให้ลูกค้าดาวน์โหลด ' + PN(other(k)) + ' จากหน้าโปรไฟล์ แล้วใส่คีย์เดิม' + (r.noticed ? '' : ' · ⚠ ส่งแจ้งเตือนลูกค้าไม่สำเร็จ ให้แจ้งเอง') } : { danger: true, hideCancel: true, okText: 'รับทราบ', title: 'เปลี่ยนโปรแกรมไม่สำเร็จ', sub: o.id, body: r.errors.join(' / ') }); }
       if (b.dataset.odel) { const o = DB.find('orders', b.dataset.odel);   // [2026-11-18] ลบออเดอร์ที่ยังไม่มีผลทางการเงิน (รอชำระ/สลิปไม่ผ่าน/ยกเลิก · ไม่มีคีย์)
         const v = await confirmDlg({ danger: true, title: 'ลบออเดอร์นี้ถาวร?', sub: o.id, body: 'ออเดอร์และสลิปที่แนบจะหายจากระบบ ย้อนกลับไม่ได้ (สต็อกจะถูกคืนให้ถ้ายังไม่ได้ยกเลิก) · ลบได้เฉพาะออเดอร์ที่ยังไม่ชำระ/ไม่มีคีย์ — ออเดอร์ที่ชำระแล้วให้ใช้ "ยกเลิก"',
           rows: [['ผู้สั่ง', o.customer.name + ' · ' + o.customer.email], ['รายการ', o.items.map((i) => i.name + '×' + i.qty).join(', ')], ['ยอด', B(o.total)], ['สถานะ', o.status]],
