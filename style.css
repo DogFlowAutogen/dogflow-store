@@ -773,3 +773,6 @@ footer .trafficrow{margin:0 0 18px}footer .trafficrow .trafficcard{max-width:non
 .contactrow .linecard>div>span:last-child,.contactrow .mailcard .mc-btns{margin-top:auto}
 /* [2026-11-27] ลิงก์ในการ์ดสอบถามเพิ่มเติม: ไม่มีเส้นใต้ ชี้เมาส์เป็นสีส้ม (!important ชนะ color:inherit ที่เขียนไว้ในแท็ก) */
 .mailcard .mc-links a{transition:color .15s}.mailcard .mc-links a:hover,.mailcard .mc-links a:focus-visible{color:var(--accent)!important}
+
+/* [2026-12-28] QR LINE ผู้พัฒนาในการ์ดสอบถามเพิ่มเติม */
+.mailcard .mc-qr{flex:none;width:134px;text-align:center}.mailcard .mc-qr img{display:block;width:132px;height:132px;background:#fff;border:1px solid var(--line);border-radius:12px}.mailcard .mc-qr em{display:block;margin-top:6px;font-style:normal;font-weight:700;font-size:12.5px;line-height:1.45;color:var(--accent)}
