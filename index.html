@@ -845,10 +845,13 @@ $('#trialCta').addEventListener('click', (e) => {
   if (TRIAL_PAUSE) { closeAll(); dfConfirm({ icon: '🎁', title: TRIAL_PAUSE.title, text: TRIAL_PAUSE.text, note: TRIAL_PAUSE.note, ok: 'รับทราบ', cancel: 'ปิด' }); return; }
   /* [2026-11-25 เจ้าของสั่ง] กดแล้วถามยืนยันก่อน: ทดลองฟรีมีลิมิตรายวัน (จำนวนจริงตั้งในหน้าแอดมิน · ฝั่งฐานข้อมูลบังคับใช้) */
   closeAll();
-  /* [2026-11-25] ข้อความ/เงื่อนไขมาจาก app_settings (แอดมินแก้ได้) ผ่าน DFTrialText · มีเงื่อนไข = ต้องติ๊กยอมรับก่อนไปต่อ */
+  askTrial();
+});
+/* [2026-11-25] ข้อความ/เงื่อนไขมาจาก app_settings (แอดมินแก้ได้) ผ่าน DFTrialText · มีเงื่อนไข = ต้องติ๊กยอมรับก่อนไปต่อ */
+function askTrial() {
   const TT = window.DFTrialText, tl = TT.terms();
   dfConfirm({ icon: '🎁', cls: 'neon', title: TT.msg('trialCfmTitle'), text: TT.msg('trialCfmText'), list: tl, tick: tl.length ? TT.msg('trialTermsTick') : '', note: TT.msg('trialCfmNote'), ask: TT.msg('trialCfmAsk'), ok: TT.msg('trialCfmOk'), cancel: TT.msg('trialCfmCancel') }).then((go) => { if (go) { paintTrialActs(); openM('#mTrial'); } });
-});
+}
 
 function needLogin(then, reg = true) { closeAll(); authTab(reg); paintRef(); afterAuth = then; openM('#mAuth'); }
 $('#memBtn').onclick = () => {
@@ -956,6 +959,18 @@ openDeep();
 loadYtVideos();   /* [2026-12-01] คลิปจากช่อง YouTube */
 if (/^#pay=DF\d+$/.test(location.hash) && DB.me()) { const o = DB.find('orders', location.hash.slice(5)); if (o && o.memberId === DB.me().id && ['pending', 'rejected'].includes(o.status)) openPay(o.id); } // มาจากหน้าโปรไฟล์
 setInterval(() => { tick(); tickBlocks(); }, 1000);
+/* [2026-12-29 เจ้าของสั่ง] เข้าเว็บแล้วเด้งหน้าต่างทดลองฟรี (หน้าต่างเดียวกับปุ่ม) — เฉพาะช่วงมีโปร · ครั้งเดียวต่อรอบเบราว์เซอร์ · ไม่แทรกลิงก์เฉพาะ/หน้าต่างอื่น */
+const entryHadHash = !!location.hash;
+setTimeout(() => {
+  try {
+    if (entryHadHash || TRIAL_PAUSE || !DB.settings().promoText || sessionStorage.getItem('dfTrialPop')) return;
+    if (document.querySelector('.modal.on,.ov.on,.drawer.on')) return;
+    const st = DB.me() && DB.trialStatus ? DB.trialStatus() : null;
+    if (st && !st.canRequest) return;
+    sessionStorage.setItem('dfTrialPop', '1');
+    askTrial();
+  } catch (_e) { /* เด้งไม่ได้ = ใช้ปุ่มตามปกติ */ }
+}, 900);
 window.addEventListener('db:change', () => { renderStatic(); renderBlocks(); renderAds(); renderModes(); renderReqs(); renderBrands(); renderShots(); renderWorks(); renderTuts(); renderShop(); renderCart(); renderLd(); });
 }
 // กลับจากลิงก์ยืนยันอีเมล: ตัว token ที่ติดมากับแถบที่อยู่ (#access_token=…) ลบออกทันที (ไม่ให้ค้างในประวัติ/ถูกแคปหน้าจอ) แล้วเปิดหน้าเข้าสู่ระบบพร้อมข้อความแจ้ง — ตัวร้านไม่รับ session จากลิงก์ ลูกค้าต้องล็อกอินเอง
