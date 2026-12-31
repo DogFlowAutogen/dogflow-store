@@ -162,7 +162,7 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
   <div class="feat">
     <div><i>01</i><h4>Auto ปักตะกร้าอัตโนมัติ</h4><p>ใส่สินค้าเป็นชุด โปรแกรมคิดบท สร้างคลิปมีเสียงพูด แล้วปักตะกร้าสินค้าให้เอง ใส่ได้ถึง 100 ชุดต่อรอบ</p></div>
     <div><i>02</i><h4>Podcast</h4><p>สร้างคลิปคุยหน้ากล้อง มีพิธีกรและแขกรับเชิญ ให้ AI คิดหัวข้อได้ เลือกเสียง ฉากรายการ และสไตล์การพูดได้ 1–10 ฉาก (ฉากละ 8–10 วินาที)</p></div>
-    <div><i>03</i><h4>Viral Clips (เร็ว ๆ นี้)</h4><p>กำลังพัฒนา ยังไม่เปิดใช้งาน — คลิปแนวดูเพลิน เช่น เทเรซิ่น สร้างบ้านจิ๋ว ทำความสะอาดก่อน-หลัง ทำอาหาร หรือกำหนดแนวเอง</p></div>
+    <div><i>03</i><h4>Viral Clips</h4><p>ทำคลิปขายของแนวไวรัล มีแนวสำเร็จรูปให้เลือกกว่า 200 แบบ เช่น มุกโฆษณาหักมุม ของยักษ์กลางเมือง สัตว์ทำตัวเป็นคน หรือกำหนดแนวเอง ได้ 1–5 ฉาก (ฉากละ 8–10 วินาที)</p></div>
     <div><i>04</i><h4>Flow Bot</h4><p>สร้างภาพและคลิปด้วย Google Flow ฉากละ 8–10 วินาที ได้ 1–5 ฉาก (สูงสุด 50 วินาที) เลือกเอนจิน Studio หรือ Turbo ได้ พร้อมกู้คืนงานค้างอัตโนมัติ</p></div>
     <div><i>05</i><h4>Auto Story</h4><p>แต่งหนังสั้นจากหัวข้อเดียว ฉากละ 8–10 วินาที 1–10 ฉาก (สูงสุด 100 วินาที) เลือกประเภทเรื่องได้กว่า 30 แบบ ตัวละครพูดได้ และแทรกสินค้าเข้าไปในเรื่องได้</p></div>
     <div><i>06</i><h4>โพสต์ให้อัตโนมัติ</h4><p>เชื่อม TikTok · Facebook · Shopee พร้อมรันหลายบัญชีในเวลาเดียวกัน</p></div>
@@ -687,7 +687,7 @@ function renderShots() {
 }
 $('#shots').onclick = (e) => { const f = e.target.closest('[data-shot]'); if (!f) return; const s = DB.find('showcase', f.dataset.shot); $('#shotBig').src = s.image; $('#shotCap').textContent = s.title + ' — ' + (s.caption || ''); openM('#mShot'); countView('showcase', s.id); };
 // แถบตัวเลขส่วนบนสุด — แอดมินแก้ได้ที่ แอดมิน → 🚀 โหมด/ประเภทเรื่อง (บรรทัดละ 1 ช่อง: อีโมจิ|ตัวเลขใหญ่|คำอธิบายเล็ก)
-const HERO_STATS = ['🎞️|Flow Bot|Google Flow~~^Studio / Turbo~~1–5 ฉาก · ฉากละ 8–10 วิ~~สูงสุด 50 วิ', '📖|Auto Story|แต่งหนังสั้น~~^ตัวละครพูดได้~~1–10 ฉาก · ฉากละ 8–10 วิ~~สูงสุด 100 วิ', '🎙️|Podcast|คุยหน้ากล้อง~~^พิธีกร + แขกรับเชิญ~~1–10 ฉาก · ฉากละ 8–10 วิ~~สูงสุด 100 วิ', '✨|Viral Clips|แนวดูเพลิน~~^หลายสไตล์ภาพ~~กำลังพัฒนา~~เร็ว ๆ นี้'];
+const HERO_STATS = ['🎞️|Flow Bot|Google Flow~~^Studio / Turbo~~1–5 ฉาก · ฉากละ 8–10 วิ~~สูงสุด 50 วิ', '📖|Auto Story|แต่งหนังสั้น~~^ตัวละครพูดได้~~1–10 ฉาก · ฉากละ 8–10 วิ~~สูงสุด 100 วิ', '🎙️|Podcast|คุยหน้ากล้อง~~^พิธีกร + แขกรับเชิญ~~1–10 ฉาก · ฉากละ 8–10 วิ~~สูงสุด 100 วิ', '✨|Viral Clips|คลิปไวรัลขายของ~~^กว่า 200 แนว~~1–5 ฉาก · ฉากละ 8–10 วิ~~สูงสุด 50 วิ'];
 function renderHeroStats(s) {
   const L = String(s.heroStats || '').split('\n').map((x) => x.trim()).filter(Boolean), src = (L.length ? L : HERO_STATS).slice(0, 6);
   $('#heroStats').innerHTML = src.map((l) => { const p = l.split('|'); if (p.length < 2) return ''; const ic = p.length >= 3 ? p[0] : '✨', big = p.length >= 3 ? p[1] : p[0], sm = p.length >= 3 ? p.slice(2).join('|') : p.slice(1).join('|'); return '<div class="st"><i class="st-ic" aria-hidden="true">' + E(ic.trim()) + '</i><div><b>' + E(big.trim()) + '</b>' + sm.split('~~').map((t, k) => '<span' + (k && t.trim()[0] !== '^' ? ' class="st-sp"' : '') + '>' + E(t.trim().replace(/^\^/, '')) + '</span>').join('') + '</div></div>'; }).join('');
