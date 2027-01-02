@@ -87,7 +87,7 @@ d.innerHTML='<div style="font-size:48px">&#9888;</div><h2 style="margin:12px 0">
 <script src="vendor/supabase.js"></script>
 <script src="store.common.js?v=20261118q"></script>
 <script src="store.local.js?v=20261128a"></script>
-<script src="store.supabase.js?v=20261218renew"></script>
+<script src="store.supabase.js?v=20270102sync"></script>
 <script src="avatar.js"></script>
 <script src="vendor/qrcode.js?v=20261028a"></script>
 <script src="trial-text.js?v=20261229r"></script>
@@ -237,8 +237,9 @@ let keyRows = new Map();
 function keyRow(k, i, v) {
   const prog = k.trial ? 'ทดลองใช้ฟรี' : DFCommon.productName(k.productId || 'dogflow');
   const pack = k.trial ? DFCommon.productName(k.productId) + ' · ' + (k.trialDays || 1) + ' วัน' : String(k.product || '').replace(/^.*?Auto ?Gen\s*/i, '');
-  const late = k.trial && new Date(k.expiresAt) < new Date();
-  const status = k.revoked ? '<span class="tag err">ถูกระงับ</span>' : k.trial ? (late ? '<span class="tag err">เลยกำหนดเริ่มใช้</span>' : '<span class="tag okk">คีย์ทดลอง</span><div class="kt-m">ต้องเริ่มใช้ภายใน ' + new Date(k.expiresAt).toLocaleDateString('th-TH') + ' · ซื้อแพ็กเกจแล้วคีย์นี้จะถูกอัปเกรด</div>') : v ? v.tag + '<div class="kt-m">' + v.when + '</div>' : '—';
+  const tu = k.trial && k.trialUntil ? new Date(k.trialUntil) : null, tOn = !!tu && tu > new Date();   // [2027-01-02] วันหมดจริงจากระบบ License (เริ่มใช้แล้ว)
+  const late = k.trial && !tOn && (!!tu || new Date(k.expiresAt) < new Date());
+  const status = k.revoked ? '<span class="tag err">ถูกระงับ</span>' : k.trial ? (late ? '<span class="tag err">' + (tu ? 'หมดอายุ' : 'เลยกำหนดเริ่มใช้') + '</span>' : tOn ? '<span class="tag okk">คีย์ทดลอง</span><div class="kt-m">ใช้ได้ถึง ' + tu.toLocaleDateString('th-TH') + '</div>' : '<span class="tag okk">คีย์ทดลอง</span><div class="kt-m">ต้องเริ่มใช้ภายใน ' + new Date(k.expiresAt).toLocaleDateString('th-TH') + ' · ซื้อแพ็กเกจแล้วคีย์นี้จะถูกอัปเกรด</div>') : v ? v.tag + '<div class="kt-m">' + v.when + '</div>' : '—';
   const act = k.revoked ? '' : late ? '<a class="btn sm gold" href="index.html#shop">🛒 ซื้อแพ็กเกจ</a>' : v && v.packs.length ? '<button class="btn sm ' + (v.dead ? 'gold' : 'ghost') + '" type="button" data-krenew="' + i + '">🔄 ต่ออายุ</button>' : '';
   return '<tr><td><b>' + E(prog) + '</b><div class="kt-m">' + E(pack) + (k.orderId ? ' · ' + E(k.orderId) : '') + '</div></td><td><code>' + E(k.key) + '</code> ' + (k.revoked ? '' : '<button class="btn sm ghost" type="button" data-copy="' + E(k.key) + '" title="คัดลอกคีย์">📋</button>') + '</td><td>' + status + '</td><td class="kt-act">' + act + '</td></tr>';
 }
@@ -255,7 +256,9 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#mRenew').classList.remove('on'); });
 /* [2026-12-18] หน้าลอยรายละเอียดรุ่น */
-let dlRel = [];
+let dlRel = [], syncing = false, synced = false;
+/* [2027-01-02] มีคีย์แต่ไม่มีไฟล์ให้โหลด → ตรวจวันหมดอายุจริง 1 ครั้งต่อการเปิดหน้า */
+async function checkLicense() { if (synced || !DB.needSync || !DB.needSync()) return; synced = syncing = true; render(); try { await DB.syncLicense(); } finally { syncing = false; render(); } }
 const dlDay = (r) => (r.createdAt ? E(new Date(r.createdAt).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' })) : '');
 const dlMeta = (r) => [dlDay(r), r.sizeBytes ? (r.sizeBytes / 1048576).toFixed(1) + ' MB' : '', E({ windows: 'Windows', mac: 'macOS', linux: 'Linux' }[r.platform] || '')].filter(Boolean).join(' · ');
 document.addEventListener('click', (e) => {
@@ -276,7 +279,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#mRel')
 function render() {
   const m = DB.me(); $('#guest').hidden = !!m; $('#app').hidden = !m; $('#out').hidden = !m; if (!m) return;
   const orders = DB.list('orders').filter((o) => o.memberId === m.id), keys = orders.flatMap((o) => (o.licenseKeys || []).filter((k) => !k.renewed).map((k) => Object.assign({ orderId: o.id }, k)))
-    .concat((DB.trialKeys ? DB.trialKeys(m.id) : []).map((k) => ({ orderId: '', product: '🎁 ทดลองใช้ฟรี · ' + DFCommon.productName(k.productId), key: k.key, issuedAt: k.issuedAt, revoked: k.revoked, trial: true, expiresAt: k.expiresAt, trialDays: k.trialDays })));   // [2026-10-14] คีย์ทดลองที่แอดมินออกให้ (ไม่มีออเดอร์)
+    .concat((DB.trialKeys ? DB.trialKeys(m.id) : []).map((k) => ({ orderId: '', product: '🎁 ทดลองใช้ฟรี · ' + DFCommon.productName(k.productId), key: k.key, issuedAt: k.issuedAt, revoked: k.revoked, trial: true, expiresAt: k.expiresAt, trialUntil: k.trialUntil, trialDays: k.trialDays })));   // [2026-10-14] คีย์ทดลองที่แอดมินออกให้ (ไม่มีออเดอร์)
   paintTrial(); paintAvatar(m); $('#nm').textContent = m.name; $('#em').textContent = m.email; $('#since').textContent = 'สมาชิกตั้งแต่ ' + new Date(m.createdAt).toLocaleDateString('th-TH');
   const ns = DB.myNotices(), un = ns.filter((n) => !n.read).length, ic = { info: 'ℹ️', warning: '⚠️', violation: '⛔', ban: '🚫', update: '💿' };
   $('#unr').hidden = !un; $('#unr').textContent = un + ' ใหม่'; $('#readAll').hidden = !un;
@@ -306,11 +309,11 @@ function render() {
       + g.list.slice(1).map((o) => '<div class="dl2-old"><div class="dl2-row"><span>v' + E(o.version) + ' <span class="dl2-m">' + dlDay(o) + '</span></span><span><button class="btn ghost sm" data-rel="' + E(o.id) + '">ดู</button> <button class="btn ghost sm" data-dl="' + E(o.id) + '" title="ดาวน์โหลด v' + E(o.version) + '">⬇</button></span></div>' + st(o) + '</div>').join('')
       + '</div>';
   }).join('') + '</div>'
-    : keys.length ? '<p style="color:var(--mut)">ยังไม่มีไฟล์ให้ดาวน์โหลดในตอนนี้ (หรือสิทธิ์/อายุคีย์หมดแล้ว) — หากมีปัญหาติดต่อแอดมิน</p>' : '<p style="color:var(--mut)">ดาวน์โหลดได้เมื่อมี License ที่ใช้งานได้ — <a href="index.html#shop" style="color:var(--cyan)">เลือกซื้อแพ็กเกจ</a></p>';
+    : syncing ? '<p style="color:var(--mut)">⏳ กำลังตรวจวันหมดอายุล่าสุดของคีย์…</p>' : keys.length ? '<p style="color:var(--mut)">ยังไม่มีไฟล์ให้ดาวน์โหลดในตอนนี้ (หรือสิทธิ์/อายุคีย์หมดแล้ว) — หากมีปัญหาติดต่อแอดมิน</p>' : '<p style="color:var(--mut)">ดาวน์โหลดได้เมื่อมี License ที่ใช้งานได้ — <a href="index.html#shop" style="color:var(--cyan)">เลือกซื้อแพ็กเกจ</a></p>';
   const guide = DB.settings().installGuide; $('#dlguide').innerHTML = can && guide ? `<details open style="margin-top:10px"><summary>📖 วิธีติดตั้งและเริ่มใช้งาน</summary><div style="white-space:pre-line;color:var(--mut);font-size:14px;margin-top:6px">${E(guide)}</div></details>` : '';
   paintAff(); paintFb();
   paintTrialGroup(keys.some((k) => !k.revoked && !k.trial));
-  if (window.HelperCard) HelperCard.paint($('#helper'), keys.map((k) => [k.key, !!k.revoked, k.expiresAt || ''].join(':')).join('|'));   // [2026-11-30]
+  if (window.HelperCard) HelperCard.paint($('#helper'), keys.map((k) => [k.key, !!k.revoked, k.expiresAt || '', k.trialUntil || k.validUntil || ''].join(':')).join('|'));   // [2026-11-30]
   paintGroup(keys.some((k) => !k.revoked && !k.trial));   // กลุ่ม LINE ลูกค้า: เฉพาะผู้ซื้อ (คีย์ทดลองไม่นับ)
   $('#orders').innerHTML = orders.map((o) => `<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0">
     <div class="row"><b>${E(o.id)}</b><span class="tag ${ST[o.status][1]}">${ST[o.status][0]}</span></div>
@@ -500,7 +503,7 @@ $('#fPw').onsubmit = async (e) => { e.preventDefault(); const f = e.target, r = 
 $('#out').onclick = async () => { await DB.logout(); location.href = 'index.html'; };
 $('#del').onclick = async () => { if (!confirm('ลบบัญชีถาวร?')) return; const r = await DB.deleteMyAccount(); r.ok ? (location.href = 'index.html') : alert(r.errors.join('\n')); };
 window.addEventListener('db:change', render); // แอดมินอนุมัติ → (Supabase Realtime / localStorage event) → คีย์เด้งเข้าอัตโนมัติ
-DB.init().then(render).then(() => { if (location.hash === '#trial') openTrial(); else if (location.hash === '#aff') setTimeout(() => $(location.hash).scrollIntoView({ behavior: 'smooth' }), 150); }).then(DFCommon.hideSplash).catch((e) => { DFCommon.hideSplash(); document.body.insertAdjacentHTML('afterbegin', '<div style="background:#7f1d1d;color:#fff;padding:14px;text-align:center">เชื่อมต่อฐานข้อมูลไม่สำเร็จ — กรุณารีเฟรช</div>'); console.error(e); });
+DB.init().then(render).then(() => { checkLicense(); }).then(() => { if (location.hash === '#trial') openTrial(); else if (location.hash === '#aff') setTimeout(() => $(location.hash).scrollIntoView({ behavior: 'smooth' }), 150); }).then(DFCommon.hideSplash).catch((e) => { DFCommon.hideSplash(); document.body.insertAdjacentHTML('afterbegin', '<div style="background:#7f1d1d;color:#fff;padding:14px;text-align:center">เชื่อมต่อฐานข้อมูลไม่สำเร็จ — กรุณารีเฟรช</div>'); console.error(e); });
 </script>
 <script src="site-track.js?v=20261031a" data-page="profile"></script>
 </body>

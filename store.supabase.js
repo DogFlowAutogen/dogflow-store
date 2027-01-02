@@ -120,7 +120,7 @@
     for (const kr of k.data) for (const e of (kr.renewed_orders || [])) { const [oid, slot] = String(e).split('|'); (keys[oid] = keys[oid] || []).push(Object.assign({}, kr, { slot, renewed: true })); }
     S.orders = o.data.map((r) => mapOrder(r, pays, keys));
     S.trialConv = k.data.filter((r) => r.trial_days != null && r.kind === 'paid').length;   // คีย์ทดลองที่ลูกค้าซื้อแพ็กเกจต่อ (อัปเกรดเป็น paid แล้ว) — ใช้ในกรวยหน้า ภาพรวม
-    S.trialKeys = k.data.filter((r) => r.kind === 'trial').map((r) => ({ id: r.id, memberId: r.member_id, key: r.key, issuedAt: r.issued_at, expiresAt: r.expires_at, trialDays: r.trial_days, productId: r.product || 'dogflow', revoked: !!r.revoked_at, revokeReason: r.revoke_reason || '' }));   // [2026-10-14] คีย์ทดลองไม่มีออเดอร์ จึงไม่อยู่ใน mapOrder — แยกเก็บ
+    S.trialKeys = k.data.filter((r) => r.kind === 'trial').map((r) => ({ id: r.id, memberId: r.member_id, key: r.key, issuedAt: r.issued_at, expiresAt: r.expires_at, trialUntil: r.trial_until || '', trialDays: r.trial_days, productId: r.product || 'dogflow', revoked: !!r.revoked_at, revokeReason: r.revoke_reason || '' }));   // [2026-10-14] คีย์ทดลองไม่มีออเดอร์ จึงไม่อยู่ใน mapOrder — แยกเก็บ
     S.notices = n.data.map((r) => ({ id: r.id, memberId: r.member_id, type: r.type, title: r.title, body: r.body, read: r.read, createdAt: r.created_at }));
     if (S.isAdmin) { S.commissions = cm.data.map(IN.commissions); S.payouts = po.data.map(IN.payouts); S.members = m.data.map(IN.members); S.coupons = cp.data.map(IN.coupons); S.audit = au.data.map((r) => ({ ts: r.ts, action: r.action, entity: r.entity, detail: (r.detail && (r.detail.name || r.detail.id)) || '' })); }
   }
@@ -220,6 +220,10 @@
     async playUrl(t) { return t.url; },
     // ----- ดาวน์โหลดโปรแกรม -----
     canDownload: () => S.releases.some((r) => r.active),
+    // [2027-01-02] มีคีย์แต่ร้านมองว่าหมดสิทธิ์ → ถามวันหมดอายุจริงจากระบบ License (แอดมินอาจต่ออายุในคอนโซล) แล้วโหลดรายการไฟล์ใหม่ · คืน true = ถามสำเร็จ
+    needSync: () => { if (!S.me || S.isAdmin) return false; const seen = new Set(S.releases.filter((r) => r.active).map((r) => r.product || 'dogflow'));
+      return S.orders.flatMap((o) => o.licenseKeys || []).concat(S.trialKeys || []).some((k) => !k.revoked && !seen.has(k.productId || 'dogflow')); },
+    async syncLicense() { try { const { data, error } = await sb.functions.invoke('sync-license', { body: {} }); if (error || !data || !data.ok) return false; if (data.changed) await loadDynamic(); await loadReleases(); return true; } catch (e) { return false; } },
     // QR เข้ากลุ่ม LINE ลูกค้า: bucket ส่วนตัว — ฐานข้อมูลออก signed URL ให้เฉพาะผู้ที่มี License ใช้งานได้ (policy ใช้ has_license) ไม่มีสิทธิ์ = ''
     async groupQrUrl() { try { const r = await sb.storage.from('community').createSignedUrl('line-group-qr.jpg', 300); return r.error ? '' : r.data.signedUrl; } catch (e) { return ''; } },
     // [2026-11-30] ไฟล์แอปเสริม (bucket releases/helper/) — ฐานข้อมูลตัดสินสิทธิ์: ไม่มี License ที่ใช้งานได้ = ได้ค่าว่าง
